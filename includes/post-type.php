@@ -1,14 +1,27 @@
 <?php
-// No direct access, please
-if ( ! defined( 'ABSPATH' ) ) exit;
 
-if ( ! function_exists( 'wts_ae_post_type' ) ) :
-    /**
-     * Create our WP Show Posts post type
-     * @since 0.1
-     */
-    add_action( 'init', 'wts_ae_post_type', 0 );
-    function wts_ae_post_type() {
+namespace WPV_AE;
+
+class PostType{
+
+    private static $_instance = null;
+
+    public static function instance()
+    {
+        if (is_null(self::$_instance)) {
+            self::$_instance = new self();
+        }
+        return self::$_instance;
+    }
+
+    private function __construct(){
+
+        add_action( 'init', [$this, 'register_post_type'], 0 );
+
+        add_action('elementor/init', [ $this, 'add_elementor_support']);
+    }
+
+    public function register_post_type(){
 
         $labels = array(
             'name'                  => _x( 'AE Global Templates', 'Post Type General Name', 'wts_ae' ),
@@ -45,4 +58,14 @@ if ( ! function_exists( 'wts_ae_post_type' ) ) :
         register_post_type( 'ae_global_templates', $args );
 
     }
-endif;
+
+    public function add_elementor_support(){
+
+        add_post_type_support( 'ae_global_templates', 'elementor' );
+    }
+
+    
+
+}
+
+PostType::instance();
