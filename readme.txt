@@ -1,8 +1,8 @@
 === AnyWhere Elementor ===
-Contributors: wpvibes, webtechstreet, tejwanihemant
+Contributors: wpvibes, anandau14, tejwanihemant
 Tags: page-builder, elementor
 Requires at least: 4.4
-Tested up to: 5.3
+Tested up to: 5.4.2
 Stable tag: 4.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -46,6 +46,10 @@ Note: This plugin is an addon of Elementor Page Builder (https://wordpress.org/p
 
 
 == Changelog ==
+
+= 1.2.2 =
+* Checked compatibility with latest versions of WordPress and Elementor
+* Fixed double shortcode boxed when this plugin is activated along with AnyWhere Elementor Pro (Pro version) 
 
 = 1.2.1 =
 * Added filter 'ae_multilingual_support' to manage support for WPML & Polylang compatibility.

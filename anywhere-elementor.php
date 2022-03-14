@@ -2,17 +2,17 @@
 /**
  * Plugin Name: Anywhere Elementor
  * Description: Allows you to insert elementor pages and library templates anywhere using shortcodes.
- * Plugin URI: http://www.elementoraddons.com/
+ * Plugin URI: https://www.elementoraddons.com/
  * Author: WPVibes
- * Version: 1.2.1
- * Author URI: http://wpvibes.com/
+ * Version: 1.2.2
+ * Author URI: https://wpvibes.com/
  * Text Domain: wts_ae
  *
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
-define( 'AE_VERSION', '1.2.1' );
+define( 'AE_VERSION', '1.2.2' );
 
 define( 'WTS_AE__FILE__', __FILE__ );
 define( 'WTS_AE_PLUGIN_BASE', plugin_basename( WTS_AE__FILE__ ) );
@@ -58,5 +58,8 @@ function add_ae_global_templates_columns( $column, $post_id ) {
 			break;
 	}
 }
-add_filter( 'manage_ae_global_templates_posts_columns', 'set_custom_edit_ae_global_templates_posts_columns' );
-add_action( 'manage_ae_global_templates_posts_custom_column' , 'add_ae_global_templates_columns', 10, 2 );
+
+if( !class_exists('Aepro\Aepro')){
+    add_filter( 'manage_ae_global_templates_posts_columns', 'set_custom_edit_ae_global_templates_posts_columns' );
+    add_action('manage_ae_global_templates_posts_custom_column', 'add_ae_global_templates_columns', 10, 2);
+}
