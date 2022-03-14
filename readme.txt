@@ -47,6 +47,9 @@ Note: This plugin is an addon of Elementor Page Builder (https://wordpress.org/p
 
 == Changelog ==
 
+= 1.2.1 =
+* Added filter 'ae_multilingual_support' to manage support for WPML & Polylang compatibility.
+
 = 1.2 =
 * Added WPML Compatibility.
 

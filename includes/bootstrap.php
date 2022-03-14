@@ -2,6 +2,10 @@
 namespace Elementor;
 
 function wts_insert_elementor($atts){
+
+	// Enable support for WPML & Polylang
+	$language_support = apply_filters('ae_multilingual_support', false);
+
     if(!class_exists('Elementor\Plugin')){
         return '';
     }
@@ -11,7 +15,11 @@ function wts_insert_elementor($atts){
 
     $post_id = $atts['id'];
 
-	$post_id = apply_filters( 'wpml_object_id', $post_id, 'ae_global_templates' );
+    if($language_support){
+	    $post_id = apply_filters( 'wpml_object_id', $post_id, 'ae_global_templates' );
+    }
+
+
 
     $response = Plugin::instance()->frontend->get_builder_content_for_display($post_id);
     return $response;
