@@ -2,7 +2,7 @@
 Contributors: wpvibes, webtechstreet, tejwanihemant
 Tags: page-builder, elementor
 Requires at least: 4.4
-Tested up to: 5.2.2
+Tested up to: 5.3
 Stable tag: 4.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -46,6 +46,9 @@ Note: This plugin is an addon of Elementor Page Builder (https://wordpress.org/p
 
 
 == Changelog ==
+
+= 1.2 =
+* Added WPML Compatibility.
 
 = 1.1 =
 * Option to view and copy shortcode from All Template view (without opening template to edit.).

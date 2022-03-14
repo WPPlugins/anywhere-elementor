@@ -4,7 +4,7 @@
  * Description: Allows you to insert elementor pages and library templates anywhere using shortcodes.
  * Plugin URI: http://www.elementoraddons.com/
  * Author: WPVibes
- * Version: 1.1
+ * Version: 1.2
  * Author URI: http://wpvibes.com/
  * Text Domain: wts_ae
  *
@@ -12,7 +12,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
-define( 'AE_VERSION', '0.5' );
+define( 'AE_VERSION', '1.2' );
 
 define( 'WTS_AE__FILE__', __FILE__ );
 define( 'WTS_AE_PLUGIN_BASE', plugin_basename( WTS_AE__FILE__ ) );

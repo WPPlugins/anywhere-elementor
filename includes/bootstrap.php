@@ -10,6 +10,9 @@ function wts_insert_elementor($atts){
     }
 
     $post_id = $atts['id'];
+
+	$post_id = apply_filters( 'wpml_object_id', $post_id, 'ae_global_templates' );
+
     $response = Plugin::instance()->frontend->get_builder_content_for_display($post_id);
     return $response;
 }
