@@ -2,7 +2,7 @@
 Contributors: wpvibes, webtechstreet, tejwanihemant
 Tags: page-builder, elementor, elementor addon
 Requires at least: 5.0
-Tested up to: 5.9.3
+Tested up to: 6.1
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -53,6 +53,9 @@ Note: This plugin is an addon of [Elementor Page Builder](https://wordpress.org/
 
 
 == Changelog ==
+
+= 1.2.7 =
+* Updated compatibility with latest release of Elementor and WordPress
 
 = 1.2.6 =
 * Updated compatibility with latest release of Elementor and WordPress
