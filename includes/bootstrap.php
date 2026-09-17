@@ -1,69 +1,147 @@
 <?php
-namespace WPV_AE;
+
+namespace Aepro;
+
+use Aepro\Shortcode;
+use Aepro\Admin\MetaBoxes;
+use Aepro\Admin\PostType;
+use Aepro\Admin\Promotion_Widgets;
+use Aepro\Classes\CacheManager;
+
+class Plugin {
 
 
-class Plugin{
+	private static $_instance = null;
 
-    private static $_instance = null;
+	public static $_level = 0;
 
-    public static function instance()
-    {
-        if (is_null(self::$_instance)) {
-            self::$_instance = new self();
-        }
-        return self::$_instance;
-    }
+	public static function instance() {
+		if ( is_null( self::$_instance ) ) {
+			self::$_instance = new self();
+		}
+		return self::$_instance;
+	}
 
-    private function __construct(){
+	private function __construct() {
 
-        add_action('plugins_loaded', [ $this, 'plugins_loaded' ] );
+		// iniate cache
+		CacheManager::instance();
 
-        add_action('wp_head', [ $this, 'wp_head'] );
+		if ( self::$_level < 1 ) {
+			self::$_level = 1;
+		}
 
-		add_filter('template_redirect', [ $this, 'block_template_frontend' ]);
+		$this->includes();
+		add_action( 'elementor/init', [ $this, 'add_elementor_support' ] );
+		add_action( 'after_setup_theme', [ $this, 'get_ae_contants' ] );
 
-		add_action( 'admin_enqueue_scripts', [ $this, 'load_admin_style' ] );
+		require_once AE_PRO_PATH . 'includes/aepro.php';
+		
+		Promotion_Widgets::instance();
 
-    }
+		//add_action( 'wp_enqueue_scripts', [ $this, 'ae_editor_enqueue_scripts' ] );
+	}
 
-    private function includes(){
+	private function includes() {
+		PostType::instance();
+		MetaBoxes::instance();
+		Shortcode::instance();
+	}
 
-        require_once( WTS_AE_PATH . 'includes/post-type.php' );
-        require_once( WTS_AE_PATH . 'includes/meta-box.php' );
-        require_once( WTS_AE_PATH . 'includes/shortcode.php' );
-		require_once( WTS_AE_PATH . 'includes/ui.php' );
-    }
+	public function add_elementor_support() {
 
-    public function plugins_loaded(){
+		add_post_type_support( 'ae_global_templates', 'elementor' );
 
-        if( class_exists('Aepro\Aepro')){
-            return;
-        } 
-        load_plugin_textdomain( 'wts_ae' );
+		\Elementor\Plugin::instance()->elements_manager->add_category(
+			'ae-template-elements',
+			[
+				'title' => 'DA Template Elements',
+				'icon'  => 'fa fa-plug',
+			],
+			1
+		);
+	}
 
-        $this->includes();
+	public function ae_editor_enqueue_scripts() {
+		wp_enqueue_script( 'ae_editor_js', AE_PRO_URL . 'includes/assets/js/ae-editor' . AE_PRO_SCRIPT_SUFFIX . '.js', [], AE_PRO_VERSION, true );
+	}
 
-    }
+	public function get_ae_contants() {
+		/**
+		 * Define ACF Constants
+		 *
+		 */
+		if ( defined( '\ACF_PRO' ) && \ACF_PRO ) {
+			define( 'AE_ACF', true );
+			define( 'AE_ACF_PRO', true );
+		} elseif ( defined( '\ACF' ) && \ACF ) {
+			define( 'AE_ACF', true );
+			define( 'AE_ACF_PRO', false );
+		} else {
+			define( 'AE_ACF', false );
+			define( 'AE_ACF_PRO', false );
+		}
 
-    public function wp_head(){
+		/**
+		 * Define Pods Constants
+		 *
+		 */
 
-        $custom_css = "<style type='text/css'> .ae_data .elementor-editor-element-setting {
-            display:none !important;
-            }
-            </style>";
-        echo $custom_css;
-    }
+		if ( is_plugin_active( 'pods/init.php' ) ) {
+			define( 'AE_PODS', true );
+		} else {
+			define( 'AE_PODS', false );
+		}
 
-	public function block_template_frontend()
-    {
-        if (is_singular('ae_global_templates') && ! current_user_can('edit_posts') ) {
-            wp_safe_redirect(site_url(), 301);
-            die;
-        }
-    }
+		/**
+		 * Define Polylang Constants
+		 *
+		 */
 
-	public function load_admin_style( $hook ) {
-		wp_enqueue_style( 'wpvae-admin', WTS_AE_URL . 'includes/admin/css/admin.css', [], AE_VERSION );
+		if ( class_exists( 'Polylang' ) ) {
+			define( 'AE_POLYLANG', true );
+		} else {
+			define( 'AE_POLYLANG', false );
+		}
+
+		/** Define WooCommerce Constants
+		 *
+		 *
+		 */
+
+		if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
+			define( 'AE_WOO', true );
+		} else {
+			define( 'AE_WOO', false );
+		}
+
+		/**
+		 * Define SEO Plugin Constants
+		 *
+		 */
+
+		if ( is_plugin_active( 'wordpress-seo/wp-seo.php' ) ) {
+			define( 'AE_YOAST_SEO', true );
+		} else {
+			define( 'AE_YOAST_SEO', false );
+		}
+		if ( function_exists( 'rank_math_the_breadcrumbs' ) ) {
+			define( 'AE_RANK_MATH', true );
+		} else {
+			define( 'AE_RANK_MATH', false );
+		}
+	}
+
+	public static function show_acf( $pro = false ) {
+		$show_acf = false;
+		if ( \Aepro\Plugin::$_level >= 2 ) {
+			if ( $pro ) {
+				$show_acf = AE_ACF_PRO;
+			} else {
+				$show_acf = AE_ACF;
+			}
+		}
+		return $show_acf;
 	}
 }
 

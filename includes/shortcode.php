@@ -1,62 +1,91 @@
-<?php 
+<?php
 
-namespace WPV_AE; 
+namespace Aepro;
 
 use Elementor\Plugin;
+use Aepro\Frontend;
 
-class Shortcode{
+class Shortcode {
 
-    private static $_instance = null;
+	private static $_instance = null;
 
-    public static function instance()
-    {
-        if (is_null(self::$_instance)) {
-            self::$_instance = new self();
-        }
-        return self::$_instance;
-    }
+	public static function instance() {
+		if ( is_null( self::$_instance ) ) {
+			self::$_instance = new self();
+		}
+		return self::$_instance;
+	}
 
-    private function __construct(){
+	private function __construct() {
 
-        add_shortcode('INSERT_ELEMENTOR', [$this, 'render_shortcode']);
+		add_shortcode( 'INSERT_ELEMENTOR', [ $this, 'render_shortcode' ] );
+		add_shortcode( 'dynific_template', [ $this, 'render_shortcode' ] );
 
-        add_filter( 'widget_text', 'do_shortcode' );
-    }
+		add_filter( 'widget_text', 'do_shortcode' );
+	}
 
-    public function render_shortcode($atts){
-        
-        // Enable support for WPML & Polylang
-        $language_support = apply_filters('ae_multilingual_support', false);
-
-        if(!class_exists('Elementor\Plugin')){
-            return '';
-        }
-		
-        if(!isset($atts['id']) || empty($atts['id'])){
-            return '';
-        }
-
-        $post_id = $atts['id'];
-
-		if($language_support){
-            $post_id = apply_filters( 'wpml_object_id', $post_id, 'ae_global_templates' );
-        }
-
-		$post = get_posts(
-			[
-				'post_type' => get_post_type($post_id),
-				'post__in' => [$post_id] 
-			]
-		);
-
-		if(!$post){
+	public function render_shortcode( $atts ) {
+		if ( ! isset( $atts['id'] ) || empty( $atts['id'] ) ) {
 			return '';
 		}
 
-        $response = Plugin::instance()->frontend->get_builder_content_for_display($post[0]->ID);
-        return $response;
-    }
+		$template_id = (int) $atts['id'];
+		if ( is_null( get_post( $template_id ) ) ) {
+			return '';
+		}
 
+		$context_post_id = $this->get_context_post_id( $atts );
+		if ( $context_post_id <= 0 ) {
+			return $this->render_template( $template_id );
+		}
+
+		return $this->render_template_with_post_context( $template_id, $context_post_id );
+	}
+
+	private function render_template( $template_id ) {
+		return Frontend::instance()->render_insert_elementor( $template_id );
+	}
+
+	private function get_context_post_id( $atts ) {
+		$post_id = 0;
+		if ( isset( $atts['post-id'] ) ) {
+			$post_id = absint( $atts['post-id'] );
+		} elseif ( isset( $atts['post_id'] ) ) {
+			$post_id = absint( $atts['post_id'] );
+		}
+
+		if ( $post_id <= 0 || is_null( get_post( $post_id ) ) ) {
+			return 0;
+		}
+
+		return $post_id;
+	}
+
+	private function render_template_with_post_context( $template_id, $context_post_id ) {
+		global $post;
+
+		$previous_post = isset( $post ) ? $post : null;
+		$previous_loop_post_id = Frontend::$_ae_post_block;
+		$context_post = get_post( $context_post_id );
+
+		if ( ! $context_post ) {
+			return $this->render_template( $template_id );
+		}
+
+		Frontend::$_ae_post_block = $context_post_id;
+		$post = $context_post;
+		setup_postdata( $context_post );
+
+		$output = $this->render_template( $template_id );
+
+		Frontend::$_ae_post_block = $previous_loop_post_id;
+		if ( $previous_post instanceof \WP_Post ) {
+			$post = $previous_post;
+			setup_postdata( $previous_post );
+		} else {
+			wp_reset_postdata();
+		}
+
+		return $output;
+	}
 }
-
-Shortcode::instance();
