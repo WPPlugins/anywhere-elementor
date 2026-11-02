@@ -138,6 +138,12 @@ class AeAuthor extends Widget_Base {
 		$post_id   = $post_data->ID;
 		$author_id = $post_data->post_author;
 
+		// Only allow the values offered by the controls; settings are user-supplied
+		// and must never reach get_the_author_meta() or the markup unchecked.
+		$settings['render_data'] = $this->get_allowed_value( $settings, 'render_data', [ 'avatar', 'first_name', 'last_name', 'first_last', 'nickname', 'description' ], 'avatar' );
+		$settings['add_link']    = $this->get_allowed_value( $settings, 'add_link', [ 'none', 'author', 'post' ], 'author' );
+		$settings['author_tag']  = $this->get_allowed_value( $settings, 'author_tag', [ 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span' ], 'div' );
+
 		if ( $settings['render_data'] === 'avatar' ) {
 			$this->render_avatar( $author_id, $settings, $post_id );
 		} else {
@@ -145,30 +151,39 @@ class AeAuthor extends Widget_Base {
 		}
 	}
 
-	protected function render_avatar( $author_id, $settings, $post_id ) {
-		$author_name = get_the_author_meta( 'display_name', $author_id );
-		$avt_size    = $settings['avt_size']['size'];
-		$avatar      = get_avatar( $author_id, $avt_size );
-		$author_link = get_author_posts_url( $author_id );
-		$this->add_render_attribute( 'avatar-class', 'class', 'ae-element-avatar' );
-		$this->add_render_attribute( 'avatar-class', 'class', 'overlay-' . $settings['show_overlay'] );
+	protected function get_allowed_value( $settings, $key, $allowed, $default ) {
+		$value = isset( $settings[ $key ] ) ? $settings[ $key ] : $default;
+		return in_array( $value, $allowed, true ) ? $value : $default;
+	}
 
+	protected function get_author_link( $author_id, $settings, $post_id ) {
 		$link = '';
-		$settings['add_link'];
 		if ( $settings['add_link'] === 'author' ) {
 			$link = get_author_posts_url( $author_id );
 		} elseif ( $settings['add_link'] === 'post' ) {
 			$link = get_permalink( $post_id );
 		}
+		return $link;
+	}
+
+	protected function render_avatar( $author_id, $settings, $post_id ) {
+		$author_name  = get_the_author_meta( 'display_name', $author_id );
+		$avt_size     = isset( $settings['avt_size']['size'] ) ? absint( $settings['avt_size']['size'] ) : 96;
+		$avatar       = get_avatar( $author_id, $avt_size ? $avt_size : 96 );
+		$show_overlay = $this->get_allowed_value( $settings, 'show_overlay', [ 'hover', 'always', 'never' ], 'never' );
+		$this->add_render_attribute( 'avatar-class', 'class', 'ae-element-avatar' );
+		$this->add_render_attribute( 'avatar-class', 'class', 'overlay-' . $show_overlay );
+
+		$link = $this->get_author_link( $author_id, $settings, $post_id );
 		?>
 		<div <?php echo $this->get_render_attribute_string( 'avatar-class' ); ?>>
 
 			<?php if ( ! empty( $link ) ) { ?>
-			<a href="<?php echo $link; ?>" title="<?php echo $author_name; ?>">
+			<a href="<?php echo esc_url( $link ); ?>" title="<?php echo esc_attr( $author_name ); ?>">
 				<?php } ?>
 
-				<?php echo $avatar; ?>
-				<?php if ( $settings['show_overlay'] === 'hover' || $settings['show_overlay'] === 'always' ) { ?>
+				<?php echo $avatar; // get_avatar() returns escaped markup. ?>
+				<?php if ( $show_overlay === 'hover' || $show_overlay === 'always' ) { ?>
 					<div class="ae-avatar-overlay"></div>
 				<?php } ?>
 
@@ -184,40 +199,33 @@ class AeAuthor extends Widget_Base {
 		if ( $settings['render_data'] === 'first_last' ) {
 			$name['first'] = get_the_author_meta( 'first_name', $author_id );
 			$name['last']  = get_the_author_meta( 'last_name', $author_id );
-			$author_text   = implode( ' ', $name );
+			$author_text   = esc_html( trim( implode( ' ', $name ) ) );
+		} elseif ( $settings['render_data'] === 'description' ) {
+			$author_text = wp_kses_post( wpautop( get_the_author_meta( 'description', $author_id ) ) );
 		} else {
-			$author_text = get_the_author_meta( $settings['render_data'], $author_id );
+			$author_text = esc_html( get_the_author_meta( $settings['render_data'], $author_id ) );
 		}
 
-		if ( $settings['add_link'] === 'author' ) {
-			$link = get_author_posts_url( $author_id );
-		} elseif ( $settings['add_link'] === 'post' ) {
-			$link = get_permalink( $post_id );
-		}
-
-		if ( $settings['render_data'] === 'description' ) {
-			$author_text = wpautop( $author_text );
-		}
-
-		$title = '';
+		$link     = $this->get_author_link( $author_id, $settings, $post_id );
+		$has_link = ! empty( $link ) && $settings['render_data'] !== 'description';
 
 		$this->add_render_attribute( 'meta-wrapper', 'class', 'ae-author-meta-wrapper' );
 
 		?>
 		<div <?php echo $this->get_render_attribute_string( 'meta-wrapper' ); ?>>
-			<?php if ( $settings['add_link'] !== 'none' && $settings['render_data'] !== 'description' ) { ?>
-			<a href="<?php echo $link; ?>" title="<?php echo $title; ?>">
+			<?php if ( $has_link ) { ?>
+			<a href="<?php echo esc_url( $link ); ?>">
 				<?php } ?>
 
 				<?php
-				if ( $settings['icon'] !== '' ) {
-					$author_text = '<span class="icon-wrapper"><i class="fa ' . $settings['icon'] . '"></i></span> ' . $author_text;
+				if ( ! empty( $settings['icon'] ) && is_string( $settings['icon'] ) ) {
+					$author_text = '<span class="icon-wrapper"><i class="fa ' . esc_attr( $settings['icon'] ) . '"></i></span> ' . $author_text;
 				}
 				?>
 
-				<?php echo sprintf( '<%1$s itemprop="name" %2$s>%3$s</%1$s>', $settings['author_tag'], $this->get_render_attribute_string( 'post-author-class' ), $author_text ); ?>
+				<?php echo sprintf( '<%1$s itemprop="name" %2$s>%3$s</%1$s>', \Elementor\Utils::validate_html_tag( $settings['author_tag'] ), $this->get_render_attribute_string( 'post-author-class' ), $author_text ); ?>
 
-				<?php if ( $settings['add_link'] !== 'none' && $settings['render_data'] !== 'description' ) { ?>
+				<?php if ( $has_link ) { ?>
 			</a>
 		<?php } ?>
 		</div>

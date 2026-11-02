@@ -26,16 +26,20 @@ class CacheManager {
 		$post_type_archive = [];
 		$taxonomy_global   = [];
 
-		// get templates
+		// get templates. Published only: without a status, WP_Query in admin or
+		// admin-ajax also returns drafts, pending and scheduled templates, which
+		// would then be applied on the front end from this cache.
 		$args = [
 			'post_type'      => 'ae_global_templates',
+			'post_status'    => 'publish',
 			'posts_per_page' => -1,
-			'lang' => ''
+			'no_found_rows'  => true,
+			'lang'           => '',
 		];
 
 		$query = new \WP_Query( $args );
 
-		if ( $query->found_posts ) {
+		if ( $query->have_posts() ) {
 			while ( $query->have_posts() ) {
 				$query->the_post();
 
@@ -84,7 +88,7 @@ class CacheManager {
 
 		set_transient( 'ae_template_list', $template_list, $expiry );
 		set_transient( 'ae_template_post_global', $single_global, $expiry );
-		set_transient( 'ae_template_taxonomy_global', $taxonomy_global );
+		set_transient( 'ae_template_taxonomy_global', $taxonomy_global, $expiry );
 		set_transient( 'ae_template_post_type_archive', $post_type_archive, $expiry );
 	}
 

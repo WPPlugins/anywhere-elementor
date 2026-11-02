@@ -305,11 +305,15 @@ class AePostTitle extends Widget_Base {
 			$settings['use_link'] = 0;
 		}
 
+		$title_tag = isset( $settings['title_tag'] ) && in_array( $settings['title_tag'], [ 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span' ], true ) ? $settings['title_tag'] : 'h1';
+
 		if ( $settings['strip_title'] === 'yes' ) {
+			$settings['strip_append'] = wp_kses_post( $settings['strip_append'] );
 			if ( $settings['strip_mode'] === 'word' ) {
 				$post_title = wp_trim_words( $post_title, $settings['strip_size'], $settings['strip_append'] );
 			} else {
-				$post_title = Aepro::$_helper->ae_trim_letters( $post_title, 0, $settings['strip_size'], $settings['strip_append'] );
+				// ae_trim_letters() decodes entities, so re-escape the result.
+				$post_title = esc_html( Aepro::$_helper->ae_trim_letters( wp_strip_all_tags( $post_title ), 0, $settings['strip_size'], wp_strip_all_tags( $settings['strip_append'] ) ) );
 			}
 		}
 
@@ -321,10 +325,10 @@ class AePostTitle extends Widget_Base {
 			if ( $settings['title_open_in_new_tab'] === 'yes' ) {
 				$this->add_render_attribute( 'post-link-class', 'target', '_blank' );
 			}
-			$title_html = '<a ' . $this->get_render_attribute_string( 'post-link-class' ) . ' href="' . $post_link . '">';
+			$title_html = '<a ' . $this->get_render_attribute_string( 'post-link-class' ) . ' href="' . esc_url( $post_link ) . '">';
 		}
 
-		$title_html .= sprintf( '<%1$s itemprop="name" %2$s>%3$s</%1$s>', $settings['title_tag'], $this->get_render_attribute_string( 'post-title-class' ), $post_title );
+		$title_html .= sprintf( '<%1$s itemprop="name" %2$s>%3$s</%1$s>', $title_tag, $this->get_render_attribute_string( 'post-title-class' ), $post_title );
 		//phpcs:ignore WordPress.PHP.StrictComparisons.LooseComparison
 		if ( $settings['use_link'] == 1 ) {
 			$title_html .= '</a>';

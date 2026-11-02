@@ -516,8 +516,8 @@ class AePostContent extends Widget_Base {
 			$this->add_render_attribute( 'post-content-class', 'class', 'ae-post-content-unfold-' . $settings['enable_unfold'] );
 			$this->add_render_attribute( 'post-content-unfold-class', 'class', [ 'ae-post-content-unfold', 'fold' ] );
 			$this->add_render_attribute( 'post-content-unfold-class', 'data-unfold-max-height', isset( $settings['unfold_max_height']['size'] ) ? $settings['unfold_max_height']['size'] : '' );
-			$this->add_render_attribute( 'post-content-unfold-class', 'data-unfold-text', isset( $settings['unfold_text'] ) ? $settings['unfold_text'] : '' );
-			$this->add_render_attribute( 'post-content-unfold-class', 'data-fold-text', isset( $settings['fold_text'] ) ? $settings['fold_text'] : '' );
+			$this->add_render_attribute( 'post-content-unfold-class', 'data-unfold-text', Aepro::$_helper->label_html_for_js( isset( $settings['unfold_text'] ) ? $settings['unfold_text'] : '' ) );
+			$this->add_render_attribute( 'post-content-unfold-class', 'data-fold-text', Aepro::$_helper->label_html_for_js( isset( $settings['fold_text'] ) ? $settings['fold_text'] : '' ) );
 			$this->add_render_attribute( 'post-content-unfold-class', 'data-animation-speed', isset( $settings['unfold_animation_speed']['size'] ) ? $settings['unfold_animation_speed']['size'] : '' );
 			$this->add_render_attribute( 'post-content-unfold-class', 'data-auto-hide-unfold', $settings['auto_hide_unfold_button'] );
 		}
@@ -551,8 +551,7 @@ class AePostContent extends Widget_Base {
 						$content  = apply_filters( 'the_content', $content );
 						$content .= wp_link_pages(
 							[
-								//phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-								'before'      => '<div class="page-links aepro-page-links"><span class="page-links-title aepro-page-links-title">' . __( $page_break_title, 'ae-pro' ) . '</span>',
+								'before'      => '<div class="page-links aepro-page-links"><span class="page-links-title aepro-page-links-title">' . wp_kses_post( $page_break_title ) . '</span>',
 								'after'       => '</div>',
 								'link_before' => '<span>',
 								'link_after'  => '</span>',
@@ -615,7 +614,7 @@ class AePostContent extends Widget_Base {
 				<?php echo $content; ?>
 				<?php if ( $settings['enable_unfold'] === 'yes' ) { ?>
 			</div>
-			<p <?php echo $this->get_render_attribute_string( 'post-content-unfold-class' ); ?>><span class="ae-post-content-unfold-link" href="#"><?php echo $settings['unfold_text']; ?></span></p>
+			<p <?php echo $this->get_render_attribute_string( 'post-content-unfold-class' ); ?>><span class="ae-post-content-unfold-link" href="#"><?php echo wp_kses_post( $settings['unfold_text'] ); ?></span></p>
 		<?php } ?>
 		</div>
 		<?php

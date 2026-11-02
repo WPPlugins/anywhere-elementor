@@ -162,13 +162,33 @@ class ModuleManager {
 	}
 
 	public function save_modules() {
-		//phpcs:ignore WordPress.Security.NonceVerification.Missing
-		$module_data = $_POST['moduleData'];
+		check_ajax_referer( 'aep_ajax_nonce', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( [ 'message' => 'Forbidden' ], 403 );
+		}
+
+		$module_data = isset( $_POST['moduleData'] ) && is_array( $_POST['moduleData'] ) ? wp_unslash( $_POST['moduleData'] ) : [];
 
 		// get saved modules
 		$saved_modules = get_option( 'aep_modules' );
+		if ( ! is_array( $saved_modules ) ) {
+			$saved_modules = [];
+		}
+
+		// Only accept keys of modules that are actually registered.
+		$known_modules = [];
+		foreach ( $this->modules as $group ) {
+			if ( ! empty( $group['modules'] ) && is_array( $group['modules'] ) ) {
+				$known_modules = array_merge( $known_modules, array_keys( $group['modules'] ) );
+			}
+		}
 
 		foreach ( $module_data as $key => $action ) {
+			$key = sanitize_key( $key );
+			if ( ! in_array( $key, $known_modules, true ) ) {
+				continue;
+			}
 
 			if ( $action === 'deactivate' ) {
 				$saved_modules[ $key ] = false;
@@ -189,7 +209,12 @@ class ModuleManager {
 	public function save_config() {
 		check_ajax_referer( 'aep_ajax_nonce', 'nonce' );
 
-		$gmap_api = sanitize_text_field( $_POST['config']['ae_pro_gmap_api'] );
+		// The nonce is also printed on the front end, so it does not prove the caller is an admin.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( [ 'message' => 'Forbidden' ], 403 );
+		}
+
+		$gmap_api = isset( $_POST['config']['ae_pro_gmap_api'] ) ? sanitize_text_field( wp_unslash( $_POST['config']['ae_pro_gmap_api'] ) ) : '';
 		$template_debug = '';
 		if ( isset( $_POST['config']['ae_pro_template_debug'] ) ) {
 			$template_debug = sanitize_text_field( $_POST['config']['ae_pro_template_debug'] ) === '1' ? '1' : '';

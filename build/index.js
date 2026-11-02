@@ -1,102 +1,878 @@
-/******/ (function(modules) { // webpackBootstrap
-/******/ 	// The module cache
-/******/ 	var installedModules = {};
-/******/
-/******/ 	// The require function
-/******/ 	function __webpack_require__(moduleId) {
-/******/
-/******/ 		// Check if module is in cache
-/******/ 		if(installedModules[moduleId]) {
-/******/ 			return installedModules[moduleId].exports;
-/******/ 		}
-/******/ 		// Create a new module (and put it into the cache)
-/******/ 		var module = installedModules[moduleId] = {
-/******/ 			i: moduleId,
-/******/ 			l: false,
-/******/ 			exports: {}
-/******/ 		};
-/******/
-/******/ 		// Execute the module function
-/******/ 		modules[moduleId].call(module.exports, module, module.exports, __webpack_require__);
-/******/
-/******/ 		// Flag the module as loaded
-/******/ 		module.l = true;
-/******/
-/******/ 		// Return the exports of the module
-/******/ 		return module.exports;
-/******/ 	}
-/******/
-/******/
-/******/ 	// expose the modules object (__webpack_modules__)
-/******/ 	__webpack_require__.m = modules;
-/******/
-/******/ 	// expose the module cache
-/******/ 	__webpack_require__.c = installedModules;
-/******/
-/******/ 	// define getter function for harmony exports
-/******/ 	__webpack_require__.d = function(exports, name, getter) {
-/******/ 		if(!__webpack_require__.o(exports, name)) {
-/******/ 			Object.defineProperty(exports, name, { enumerable: true, get: getter });
-/******/ 		}
-/******/ 	};
-/******/
-/******/ 	// define __esModule on exports
-/******/ 	__webpack_require__.r = function(exports) {
-/******/ 		if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
-/******/ 			Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 		}
-/******/ 		Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 	};
-/******/
-/******/ 	// create a fake namespace object
-/******/ 	// mode & 1: value is a module id, require it
-/******/ 	// mode & 2: merge all properties of value into the ns
-/******/ 	// mode & 4: return value when already ns object
-/******/ 	// mode & 8|1: behave like require
-/******/ 	__webpack_require__.t = function(value, mode) {
-/******/ 		if(mode & 1) value = __webpack_require__(value);
-/******/ 		if(mode & 8) return value;
-/******/ 		if((mode & 4) && typeof value === 'object' && value && value.__esModule) return value;
-/******/ 		var ns = Object.create(null);
-/******/ 		__webpack_require__.r(ns);
-/******/ 		Object.defineProperty(ns, 'default', { enumerable: true, value: value });
-/******/ 		if(mode & 2 && typeof value != 'string') for(var key in value) __webpack_require__.d(ns, key, function(key) { return value[key]; }.bind(null, key));
-/******/ 		return ns;
-/******/ 	};
-/******/
-/******/ 	// getDefaultExport function for compatibility with non-harmony modules
-/******/ 	__webpack_require__.n = function(module) {
-/******/ 		var getter = module && module.__esModule ?
-/******/ 			function getDefault() { return module['default']; } :
-/******/ 			function getModuleExports() { return module; };
-/******/ 		__webpack_require__.d(getter, 'a', getter);
-/******/ 		return getter;
-/******/ 	};
-/******/
-/******/ 	// Object.prototype.hasOwnProperty.call
-/******/ 	__webpack_require__.o = function(object, property) { return Object.prototype.hasOwnProperty.call(object, property); };
-/******/
-/******/ 	// __webpack_public_path__
-/******/ 	__webpack_require__.p = "";
-/******/
-/******/
-/******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 4);
-/******/ })
-/************************************************************************/
-/******/ ([
-/* 0 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
+/******/ (() => { // webpackBootstrap
+/******/ 	var __webpack_modules__ = ({
+
+/***/ 965
+(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
 
 "use strict";
-// ESM COMPAT FLAG
-__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(532);
+/* harmony import */ var _dynamic_bg__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(207);
+
+
+(function($){
+    const AcfFlexibleCarousel = ( $scope , $ ) => {
+        // Carousel
+        if($scope.find('.ae-swiper-outer-wrapper').hasClass('ae-carousel-yes')) {
+            const wid = $scope.data('id');
+            const outer_wrapper = $scope.find('.ae-swiper-outer-wrapper');
+            const swiper_settings = outer_wrapper.data('swiper-settings');
+            new _base__WEBPACK_IMPORTED_MODULE_0__/* .SwiperBase */ .YR( swiper_settings, wid, $scope );
+        }
+
+        if(elementorFrontend.isEditMode()){
+            
+            $scope.find('.elementor-section').each(function(){
+                elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
+            });
+
+            $scope.find('.elementor-column').each(function(){
+                elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
+            });
+        }   
+    }
+    $(window).on( 'elementor/frontend/init', function() {
+        elementorFrontend.hooks.addAction('frontend/element_ready/ae-acf-flexible-content.carousel', AcfFlexibleCarousel);
+    });
+})( jQuery );
+
+/***/ },
+
+/***/ 23
+() {
+
+(function($){
+    const AcfFlexibleGrid = ( $scope , $ ) => {
+        const grid = $scope.find('.ae-acf-fc-collection');
+        // Masonry Layout
+        if($scope.find('.ae-acf-fc-outer-wrapper').hasClass('ae-acf-fc-masonry-yes')){
+             const $grid_obj = grid.masonry({
+                 horizontalOrder: true
+             });
+             $grid_obj.imagesLoaded().progress(function(){
+                 $grid_obj.masonry('layout');
+             });
+
+         }
+         if(elementorFrontend.isEditMode()){
+            
+            $scope.find('.elementor-section').each(function(){
+                elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
+            });
+
+            $scope.find('.elementor-column').each(function(){
+                elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
+            });
+        }
+    }
+    $(window).on( 'elementor/frontend/init', function() {
+        elementorFrontend.hooks.addAction('frontend/element_ready/ae-acf-flexible-content.grid', AcfFlexibleGrid);
+    });
+})( jQuery );
+
+/***/ },
+
+/***/ 818
+(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(532);
+
+
+( function( $ ) {
+
+    var ACFGalleryCarousel = function ( $scope , $ ) {
+        const outer_wrapper =  $scope.find('.ae-swiper-outer-wrapper');
+		const wid = $scope.data('id');
+        const swiper_settings = outer_wrapper.data('swiper-settings');
+
+        new _base__WEBPACK_IMPORTED_MODULE_0__/* .SwiperBase */ .YR( swiper_settings, wid, $scope);
+    };
+
+    $(window).on( 'elementor/frontend/init', function() {
+        elementorFrontend.hooks.addAction( 'frontend/element_ready/ae-acf-gallery.carousel', 	 ACFGalleryCarousel );
+    });
+
+})( jQuery );
+
+
+
+/***/ },
+
+/***/ 652
+() {
+
+(function($){
+    const ACFGalleryGrid = ( $scope , $ ) => {
+        var $wrapper = $scope.find('.ae-grid-wrapper');
+        if($scope.find('.ae-grid-wrapper').hasClass('ae-masonry-yes')){
+            var grid = $scope.find('.ae-grid');
+            var $grid_obj = grid.masonry({
+            });
+
+            $grid_obj.imagesLoaded().progress(function(){
+                $grid_obj.masonry('layout');
+            });
+        }
+        if(!$wrapper.hasClass('ae-hover-direction-effect')) {
+            $scope.find('.ae-grid-item').hover(function(){
+                $(this).find('.ae-grid-overlay').addClass('animated');
+            });
+         }
+        if($wrapper.hasClass('ae-hover-direction-effect')){
+            const  overlay_speed = parseInt($wrapper.attr('data-overlay-speed'));
+            $scope.find('.ae-grid-item').hover(function () {
+                $(this).find('.ae-grid-overlay').addClass('aep-overlay');
+            });
+            
+            $wrapper.find('.ae-grid-item' ).hoverdir({
+                speed: overlay_speed,
+                hoverElem : '.ae-grid-overlay'
+            });
+        };
+    };
+
+    $(window).on( 'elementor/frontend/init', function() {
+       
+        elementorFrontend.hooks.addAction('frontend/element_ready/ae-acf-gallery.grid', ACFGalleryGrid);
+    });
+})(jQuery);
+
+
+
+/***/ },
+
+/***/ 955
+() {
+
+(function($){
+    const ACFGalleryJustified = ( $scope , $ ) => {
+        var $wrapper = $scope.find('.ae-jg-wrapper');
+        if(!$wrapper.hasClass('justified-gallery')){
+            return;
+        }
+        if($scope.find('.justified-gallery')){
+            const grid_wrap = $scope.find('.justified-gallery');
+            const jg_settings = grid_wrap.data('jg-settings');
+            const rowHeight = (jg_settings.row_height.size === '') ? 200 :jg_settings.row_height.size;
+            const gap = (jg_settings.gap.size === '') ? 10 :jg_settings.gap.size;
+            const max_row = (jg_settings.max_row === '') ? 0 :jg_settings.max_row;
+            const last_row = jg_settings.last_row;
+            
+            $(grid_wrap).justifiedGallery({
+                rowHeight: rowHeight, 
+                margins: gap,
+                lastRow: last_row,
+                maxRowsCount : max_row,
+                cssAnimation: true,
+                captions : false,
+            });
+            if(!$wrapper.hasClass('ae-hover-direction-effect')) {
+                $scope.find('.ae-jg-item-inner').hover(function(){
+                    $(this).find('.ae-grid-overlay').addClass('animated');
+                });
+             }
+             if($wrapper.hasClass('ae-hover-direction-effect')){
+                const  overlay_speed = parseInt($wrapper.attr('data-overlay-speed'));
+                $scope.find('.ae-jg-item-inner').hover(function () {
+                    $(this).find('.ae-grid-overlay').addClass('aep-overlay');
+                });
+                
+                $wrapper.find('.ae-jg-item-inner').hoverdir({
+                        speed: overlay_speed,
+                        hoverElem : '.ae-grid-overlay'
+                });
+                
+            };
+        }
+    }; 
+
+    $(window).on( 'elementor/frontend/init', function() {
+        elementorFrontend.hooks.addAction('frontend/element_ready/ae-acf-gallery.justified', ACFGalleryJustified);
+    });
+})(jQuery);
+
+/***/ },
+
+/***/ 852
+() {
+
+(function($){
+    const ACFGallerySmartGrid = ( $scope , $ ) => {
+        var $wrapper = $scope.find('.ae-acf-gallery-layout-smart-grid');
+        if ($scope.find('.ae-acf-gallery-layout-smart-grid')) {
+            let grid_wrapper = $scope.find('.ae-grid-wrapper');
+            let ae_grid = grid_wrapper.find('.ae-grid');
+            let ae_grid_smart = grid_wrapper.find('.ae-grid-smart');
+            if (($('body').data('elementor-device-mode') == 'tablet' || $('body').hasClass('elementor-device-tablet'))
+                || ($('body').data('elementor-device-mode') == 'mobile' || $('body').hasClass('elementor-device-mobile'))) {
+                $(ae_grid_smart).prepend(ae_grid.html());
+                ae_grid.hide();
+            }
+        }
+
+        if(!$wrapper.hasClass('ae-hover-direction-effect')) {
+            $scope.find('.ae-grid-item').hover(function(){
+                $(this).find('.ae-grid-overlay').addClass('animated');
+            });
+         }
+        if($wrapper.hasClass('ae-hover-direction-effect')){
+            const  overlay_speed = parseInt($wrapper.attr('data-overlay-speed'));
+            $scope.find('.ae-grid-item-inner').hover(function () {
+                $(this).find('.ae-grid-overlay').addClass('aep-overlay');
+            });
+            
+            $wrapper.find('.ae-grid-item-inner' ).hoverdir({
+                    speed: overlay_speed,
+                    hoverElem : '.ae-grid-overlay'
+            });
+           
+        };
+    };
+
+
+    $(window).on( 'elementor/frontend/init', function() {
+        elementorFrontend.hooks.addAction('frontend/element_ready/ae-acf-gallery.smart_grid', ACFGallerySmartGrid);
+    });
+})(jQuery);
+
+
+
+/***/ },
+
+/***/ 150
+(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _dynamic_bg__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(207);
+
+(function ($) {
+
+    const ACFRepeaterAccordionHandler = ($scope, $) => {
+        const tid = $scope.find('.ae-accordion').data('tab-id');
+        const title = $scope.find('[data-tab-id="' + tid + '"] > .ae-accordion-item > .elementor-tab-title.ae-tab-title');
+        const speed = $scope.find('.ae-accordion[data-tab-id="' + tid + '"]').data('transition-speed');
+        const expand_button = $scope.find('[data-tab-id="' + tid + '"] .ae-accordion-toggle-button.expand');
+        const collapse_button = $scope.find('[data-tab-id="' + tid + '"] .ae-accordion-toggle-button.collapse');
+        let acc_status = 'start';
+        (title).on('click', function (e) {
+            e.preventDefault();
+            collapse_button.removeClass('active');
+            expand_button.removeClass('active');
+            acc_status = 'start';
+            const $this = $(this);
+            if ($this.hasClass("ae-active")) {
+                $this.removeClass("ae-active");
+                $this.next().slideUp(speed);
+            } else {
+                $this
+                    .parent()
+                    .parent()
+                    .find(".elementor-tab-title.ae-tab-title")
+                    .removeClass("ae-active");
+                $this
+                    .parent()
+                    .parent()
+                    .find(".ae-tab-content.ae-acf-repeater-accordion")
+                    .slideUp(speed);
+                $this.toggleClass("ae-active");
+                //$this.next().css({ opacity: '0' });
+                $this.next().slideDown(speed, 'linear', function () {
+                    $this.next().css({ opacity: '1'});
+                    /* $this.next().find('.elementor-section').each(function () {
+                        elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
+                    });
+
+                    $this.next().find('.elementor-column').each(function(){
+                        elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
+                    });
+                    
+                    $this.next().find('.elementor-widget').each(function(){
+                        elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
+                    }); */
+                });
+            }
+            if ('undefined' !== typeof $this.data('hashtag')) {
+                window.location.hash = $this.data('hashtag');
+            }
+
+            // setTimeout(function () {
+                /* Initialise ACF Gallery on Ajax */
+               /*  $this.siblings('.ae-tab-content').find('.elementor-widget-ae-acf-gallery').each(function () {
+                    elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
+                });
+                 
+                $this.siblings('.ae-tab-content').find('[data-widget_type="ae-post-blocks-adv.carousel"]').each(function () {
+                    elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
+                }); */
+                 
+                
+             //}, 50);
+        });
+        (expand_button).on('click',function(e){
+            e.preventDefault();
+            const $this = $(this);
+            var role = $(this).data('role');
+            if(acc_status == role){
+                return;
+            }else{
+                acc_status = role;
+                collapse_button.removeClass('active');
+                $this.toggleClass('active');
+                title.each(function(index,element){
+                    $(element).addClass('ae-active');
+                    var content = $(element).next();
+                    content.slideDown(speed);
+                    content.addClass('ae-active');
+                });
+            }
+        });
+        (collapse_button).on('click',function(e){
+            e.preventDefault();
+            const $this = $(this);
+            var role = $(this).data('role');
+            if(acc_status == role){
+                return;
+            } else {
+                acc_status = role;
+                expand_button.removeClass('active');
+                $this.toggleClass('active');
+                title.each(function (index, element) {
+                    $(element).removeClass('ae-active'); 
+                    var content = $(element).next();
+                    content.slideUp(speed);
+                    //content.removeClass('ae-active');
+                });
+            }
+        });
+
+        let $hashtag = window.location.hash.substring(1);
+        if ($hashtag) {
+            let $tab = title.filter('[data-hashtag="' + $hashtag + '"]');
+            if ($tab.length > 0) {
+                if (!$tab.hasClass('ae-active')) {
+                    jQuery($tab).trigger('click');
+                }
+                let $tab_offset = parseInt(jQuery($tab).offset().top);
+                jQuery('html, body').animate({
+                    scrollTop: $tab_offset - 100
+                }, 1000);
+            }
+		}
+		
+		//Refresh Dynamic BG in Edit Mode
+		if (elementorFrontend.isEditMode()) {
+            const sections = $scope.find('.elementor-section');
+            $.each(sections, function (key, $section) {
+                (0,_dynamic_bg__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)($($section), $);
+            });
+
+            const columns = $scope.find('.elementor-column');
+            $.each(columns, function (key, $column) {
+                (0,_dynamic_bg__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)($($column), $);
+            });
+        }
+    };
+
+    $(window).on( 'elementor/frontend/init', function() {
+        elementorFrontend.hooks.addAction( 'frontend/element_ready/ae-acf-repeater.accordion',  ACFRepeaterAccordionHandler );
+    });
+
+})(jQuery);
+
+/***/ },
+
+/***/ 453
+(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(532);
+/* harmony import */ var _dynamic_bg__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(207);
+
+
+(function ($) {
+	$(window).on('elementor/frontend/init', function () {
+		var ModuleHandler = elementorModules.frontend.handlers.Base,
+			ACFRepeaterDefaultHandler;
+		ACFRepeaterDefaultHandler = ModuleHandler.extend({
+			getDefaultSettings: function getDefaultSettings() {
+				return {
+					selectors: {
+						container: '.ae-acf-repeater-wrapper',
+						item: '.ae-acf-repeater-item:not(.ae-hide)',
+						grid_gap: '.grid-gap',
+						swiper_wrapper: '.ae-swiper-outer-wrapper',
+					},
+					settings: this.getElementSettings(),
+				};
+			},
+			getDefaultElements: function getDefaultElements() {
+				const selectors = this.getSettings('selectors');
+				return {
+					container: this.$element.find(selectors.container),
+					items: this.$element.find(selectors.item),
+					grid_gap: this.$element.find(selectors.grid_gap),
+					swiper_wrapper: this.$element.find(selectors.swiper_wrapper),
+				};
+			},
+			onInit: function onInit() {
+				const { container } = this.getDefaultElements();
+				const that = this;
+				container.imagesLoaded().done(function () {
+					that.runMasonry();
+				});
+
+				window.addEventListener('resize', this.runMasonry.bind(this));
+
+				this.runPager();
+				this.runSwiper();
+				this.runLoadMore();
+
+				//Refresh Dynamic BG in Edit Mode
+				if (elementorFrontend.isEditMode()) {
+					const sections = this.$element.find('.elementor-section');
+					$.each(sections, function (key, $section) {
+						(0,_dynamic_bg__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A)($($section), $);
+					});
+
+					const columns = this.$element.find('.elementor-column');
+					$.each(columns, function (key, $column) {
+						(0,_dynamic_bg__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A)($($column), $);
+					});
+				}
+			},
+			onElementChange: function onElementChange(propertyName) {
+				if (propertyName === 'item_row_gap') {
+					this.runMasonry();
+				}
+			},
+			runLoadMore: function runLoadMore() {
+				const { settings } = this.getSettings();
+				if (settings.grid_pagination != 'yes') return;
+				const $scope = this.$element;
+				const { container } = this.getDefaultElements();
+				let load_more_wrapper = $scope.find('.ae-load-more-wrapper');
+				const number_of_pages = load_more_wrapper.data('page-count');
+				const load_more_button = load_more_wrapper.find('.ae-load-more-button');
+				const no_load_more_text = load_more_wrapper.find('.ae-no-load-more-text');
+				const load_more_loader = load_more_wrapper.find('.ae-load-more-loader');
+				let page_num = load_more_wrapper.data('current-page');
+				let masonry = this;
+				load_more_button.on('click', function (e) {
+					e.preventDefault();
+					load_more_loader.removeClass('ae-hide');
+					if (page_num < number_of_pages) {
+						page_num = page_num + 1;
+					}
+					load_more_wrapper.attr('data-current-page', page_num);
+					let page = 'page-' + page_num;
+					let repeater_item = container.find('.ae-acf-repeater-item');
+					setTimeout(function () {
+						load_more_loader.addClass('ae-hide');
+						$(repeater_item).each(function () {
+							if ($(this).hasClass(page)) {
+								$(this).removeClass('ae-hide');
+							}
+						});
+						if (page_num == number_of_pages) {
+							load_more_button.addClass('ae-hide');
+							no_load_more_text.removeClass('ae-hide');
+						}
+						
+						masonry.runMasonry();
+					}, 1000);
+				});
+			},
+			runPager: function runPager() {
+				const { settings } = this.getSettings();
+				if (settings.grid_pagination != 'yes') return;
+				const $scope = this.$element;
+				const { container } = this.getDefaultElements();
+				let pagination_wrapper = $scope.find('.ae-pagination-wrapper');
+				const number_of_pages = pagination_wrapper.data('page-count');
+				let page_numbers = pagination_wrapper.find('.page-numbers');
+				let page_num = pagination_wrapper.data('current-page');
+				let masonry = this;
+				$(page_numbers).each(function () {
+					$(this).on('click', function (e) {
+						e.preventDefault();
+						if ($(this).hasClass('current')) {
+							return false;
+						}
+						page_num = pagination_wrapper.data('current-page');
+						if ($(this).hasClass('prev')) {
+							if (page_num > 1) {
+								page_num = page_num - 1;
+							}
+						} else if ($(this).hasClass('next')) {
+							if (page_num < number_of_pages) {
+								page_num = page_num + 1;
+							}
+						} else {
+							page_num = $(this).data('page');
+						}
+						
+						pagination_wrapper.find('.page-numbers').removeClass('current');
+						pagination_wrapper.find('.page-numbers').removeAttr('disabled');
+						pagination_wrapper.find('.page-numbers.page[data-page="' + (page_num) + '"]').addClass('current').attr('disabled', 'disabled');
+						pagination_wrapper.data('current-page', page_num);
+
+						if (page_num == 1) {
+							pagination_wrapper.find('.prev').addClass('current');
+							pagination_wrapper.find('.prev').attr('disabled', 'disabled');
+						} else if (page_num == number_of_pages) {
+							pagination_wrapper.find('.next').addClass('current');
+							pagination_wrapper.find('.next').attr('disabled', 'disabled');
+						}
+						
+						let page = 'page-' + page_num;
+
+						let repeater_item = container.find('.ae-acf-repeater-item');
+						$(repeater_item).each(function () {
+							if (!$(this).hasClass('ae-hide')) {
+								$(this).addClass('ae-hide');
+							}
+							if ($(this).hasClass(page)) {
+								$(this).removeClass('ae-hide');
+							}
+						});
+
+						if (settings['pagination_scroll_top_offset']) {
+							pagination_scroll_top_offset = settings['pagination_scroll_top_offset']['size'];
+							if (document.body.dataset.elementorDeviceMode != 'desktop') {
+								pagination_scroll_top_offset = settings['pagination_scroll_top_offset_' + document.body.dataset.elementorDeviceMode]['size'];
+							}
+							var pagination_scroll_top_offset = pagination_scroll_top_offset
+							jQuery('html,body').animate({
+								scrollTop: container.offset().top - pagination_scroll_top_offset
+							},
+								'slow');
+						}
+
+						masonry.runMasonry();
+					});
+				});
+			},
+			runMasonry: function runMasonry() {
+				const { settings } = this.getSettings();
+
+				const { container, items, grid_gap } = this.getDefaultElements();
+				if (settings.masonry_grid != 'yes') return;
+				var heights = [],
+				distanceFromTop = 0,
+				columnsCount = 3,
+				verticalSpaceBetween = 10;
+
+				distanceFromTop = container.position().top;
+				columnsCount = container.css('grid-template-columns').split(' ').length;
+				verticalSpaceBetween = grid_gap.width();
+				distanceFromTop += parseInt(container.css('margin-top'), 10);
+				
+				items.each(function (index) {
+					var row = Math.floor(index / columnsCount),
+						$item = jQuery(this),
+						itemHeight = $item[0].getBoundingClientRect().height + verticalSpaceBetween;
+					if (row) {
+						
+						var itemPosition = $item.position(),
+							indexAtRow = index % columnsCount,
+							pullHeight = itemPosition.top - distanceFromTop - heights[indexAtRow];
+						
+						//pullHeight -= parseInt($item.css('margin-top'), 10);
+						
+						pullHeight *= -1;
+						$item.css('margin-top', pullHeight + 'px');
+						heights[indexAtRow] += itemHeight;
+					} else {
+						heights.push(itemHeight);
+						$item.css('margin-top', 0);
+					}
+					$item.css('visibility', 'visible');
+					
+				});
+				
+			},
+			runSwiper: function runSwiper() {
+				const $scope = this.$element;
+				const { settings } = this.getSettings();
+				if (settings.layout_mode != 'carousel') return;
+
+				const widget_id = this.$element.data('id');
+				const { swiper_wrapper } = this.getDefaultElements();
+				const swiper_settings = swiper_wrapper.data('swiper-settings');
+				new _base__WEBPACK_IMPORTED_MODULE_0__/* .SwiperBase */ .YR(swiper_settings, widget_id, $scope);
+
+			},
+		});
+		elementorFrontend.hooks.addAction('frontend/element_ready/ae-acf-repeater.default', function ($scope) {
+			elementorFrontend.elementsHandler.addHandler(ACFRepeaterDefaultHandler, {
+				$element: $scope
+			  });
+		});
+	});
+})(jQuery);
+
+/***/ },
+
+/***/ 567
+(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _dynamic_bg__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(207);
+
+(function ($) {
+
+    const ACFRepeaterTabsHandler = ( $scope, $ ) => {
+        tabsLoad($scope, $);
+        $(window).on('resize', function () {
+           tabsLoad($scope, $);
+        });
+    };
+
+    const tabsLoad = ($scope, $) => {
+        const tid = $scope.find('.ae-acf-repeater-tabs').data('tab-id');
+        var defaultActiveTab = $scope.find('.ae-acf-repeater-tabs').data('active-tab'),
+            $tabsTitles,
+            $tabs,
+            $active,
+            $content,
+            $counter = 0;
+
+        
+        if (document.body.dataset.elementorDeviceMode == 'mobile') {
+            $tabsTitles = $scope.find('[data-tab-id="' + tid + '"] > .ae-acf-repeater-tabs-content-wrapper > .ae-acf-repeater-tab-mobile-title');    
+        } else {
+            $tabsTitles = $scope.find('[data-tab-id="' + tid + '"] > .ae-acf-repeater-tabs-wrapper > .ae-acf-repeater-tab-desktop-title');
+        }
+        
+        $tabs = $scope.find('[data-tab-id="' + tid + '"] > .ae-acf-repeater-tabs-content-wrapper > .ae-acf-repeater-tab-content');
+
+        $counter = 1;
+
+        const activateTab = (tabIndex) => {
+            if ( $active ) {
+                $active.removeClass( 'active' );
+                $content.hide();
+            }
+
+            $active = $tabsTitles.filter( '[data-tab="' + tabIndex + '"]' );
+            $active.addClass( 'active' );
+
+            $content = $tabs.filter( '[data-tab="' + tabIndex + '"]' );
+            $content.show();
+
+           
+
+            
+            if ('undefined' !== typeof $active.data('hashtag')) {
+                window.location.hash = $active.data('hashtag');
+            }
+        };
+
+        
+        $tabsTitles.on( 'click', function() { 
+            activateTab( this.dataset.tab );
+
+        });
+
+        let $hashtag = window.location.hash.substring(1);
+        if ($hashtag) {
+            let $tab = $tabsTitles.filter('[data-hashtag="' + $hashtag + '"]');
+            if ($tab.length > 0) {
+                if (!$tab.hasClass('ae-active')) {
+                    defaultActiveTab = $tab.data('tab');
+                }
+                jQuery('html, body').animate({
+                    scrollTop: parseInt(jQuery($tab).offset().top) - 100
+                }, 1000);
+            } else {
+                if ( ! defaultActiveTab ) {
+                    defaultActiveTab = 1;
+                }
+            }
+        } else {
+            if ( ! defaultActiveTab ) {
+                defaultActiveTab = 1;
+            }
+        }
+		activateTab(defaultActiveTab);
+		
+		if (elementorFrontend.isEditMode()) {
+            const sections = $scope.find('.elementor-section');
+            $.each(sections, function (key, $section) {
+                (0,_dynamic_bg__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)($($section), $);
+            });
+
+            const columns = $scope.find('.elementor-column');
+            $.each(columns, function (key, $column) {
+                (0,_dynamic_bg__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)($($column), $);
+            });
+        }
+    };
+
+    $(window).on( 'elementor/frontend/init', function() {
+        elementorFrontend.hooks.addAction( 'frontend/element_ready/ae-acf-repeater.tabs',   ACFRepeaterTabsHandler );
+    });
+})(jQuery);
+
+/***/ },
+
+/***/ 245
+() {
+
+const FoldToUnfold = ($scope, $) => {
+
+    if($scope.find('.ae-acf-wrapper').hasClass('ae-acf-unfold-yes')) {
+        const acfcontent = $scope.find('.ae-acf-wrapper');
+        const acfcontentinner = $scope.find('.ae-acf-content-wrapper');
+        const acfcontentunfold = acfcontent.find('.ae-acf-unfold');
+        const acfcontentunfoldlink = acfcontentunfold.find('.ae-acf-unfold-link');
+        const acfcontentunfoldlinktext = acfcontentunfold.find('.ae-acf-unfold-button-text');
+        const acfcontentunfoldlinkicon = acfcontentunfold.find('.ae-acf-unfold-button-icon');
+        let totalHeight = 0;
+        totalHeight = acfcontentinner.outerHeight();
+        if(totalHeight){
+            totalHeight += acfcontentunfold.outerHeight();
+        }
+        if((acfcontentinner.outerHeight() <= acfcontentunfold.data('unfold-max-height')) && acfcontentunfold.data('auto-hide-unfold') == 'yes' ){
+            acfcontentunfold.css({ 'display': 'none'});
+        }else {
+            acfcontentunfoldlink.on('click', function () {
+                if (acfcontentunfold.hasClass('fold')) {
+                    acfcontent.css({
+                        'height': acfcontent.outerHeight(),
+                        'max-height': '100%'
+                    }).animate({'height': totalHeight}, {'duration': acfcontentunfold.data('animation-speed')});
+                    acfcontentunfold.toggleClass('fold');
+                    acfcontentunfoldlinktext.html(acfcontentunfold.data('fold-text'));
+                    acfcontentunfoldlinkicon.empty().append($('<i>').attr('class', acfcontentunfold.data('fold-icon')));
+                } else {
+                    acfcontent.css({'max-height': totalHeight}).animate({'max-height': acfcontentunfold.data('unfold-max-height')}, {'duration': acfcontentunfold.data('animation-speed')});
+                    acfcontentunfold.toggleClass('fold');
+                    acfcontentunfoldlinktext.html(acfcontentunfold.data('unfold-text'))
+                    acfcontentunfoldlinkicon.empty().append($('<i>').attr('class', acfcontentunfold.data('unfold-icon')));
+                }
+
+            });
+        }
+
+    }
+};
+
+(function($){
+
+    $(window).on( 'elementor/frontend/init', function() {
+        elementorFrontend.hooks.addAction( 'frontend/element_ready/ae-acf.wysiwyg', FoldToUnfold );
+        elementorFrontend.hooks.addAction( 'frontend/element_ready/ae-acf.text-area',   FoldToUnfold );
+    });
+
+})(jQuery);
+
+/***/ },
+
+/***/ 448
+(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(532);
+
+
+(function($){
+    const AeTaxonomyBlocksAccordionHandler = ( $scope , $ ) => {
+        const wid = $scope.data('id');
+        const outer_wrapper = $scope.find('.ae-taxonomy-widget-wrapper');
+        const expand_button = $scope.find('.ae-accordion-toggle-button.expand');
+        const collapse_button = $scope.find('.ae-accordion-toggle-button.collapse');
+        const items = $scope.find(".ae-accordion-item");
+        const swiper_settings = outer_wrapper.data('swiper-settings');
+        let title_nav = '';
+        // if($(outer_wrapper).hasClass('ae-swiper-nav-align-title')){
+        //     const next_button = $scope.find('.ae-term-blocks-title .ae-swiper-button-next');
+        //     const prev_button = $scope.find('.ae-term-blocks-title .ae-swiper-button-prev');
+        //     next_button.on('click', function(e){
+        //         e.preventDefault();
+        //         const $this = $(this);
+        //         const curr_item = $this.closest('.ae-accordion-item');
+        //         const el = $(curr_item).find('.ae-swiper-container');
+        //     })
+        // }
+        
+        let acc_status = 'start';
+        let toggle = '';
+        
+        if ($scope.hasClass('ae-tb-layout-carousel')) {
+            $.each(items,function(i,item){
+                let tid = $(item).data('item-id');
+                new _base__WEBPACK_IMPORTED_MODULE_0__/* .SwiperBase */ .YR(swiper_settings, tid);
+            })
+            
+        }
+        if(outer_wrapper.hasClass('ae-toggle-yes')){
+            toggle = true;
+        }
+
+        if(elementorFrontend.isEditMode()){
+            
+            $scope.find('.elementor-section').each(function(){
+                elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
+            });
+
+            $scope.find('.elementor-column').each(function(){
+                elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
+            });
+        }
+
+            
+    };
+
+    $(window).on( 'elementor/frontend/init', function() {
+        elementorFrontend.hooks.addAction('frontend/element_ready/ae-taxonomy-blocks.term_post_loop', AeTaxonomyBlocksAccordionHandler);
+    });
+})(jQuery);
+
+/***/ },
+
+/***/ 127
+(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(532);
+
+
+(function($){
+    const AeTaxonomyBlocks = ( $scope , $ ) => {
+        
+        if ($scope.find('.ae-taxonomy-widget-wrapper').hasClass('ae-carousel-yes')) {
+            
+            const wid = $scope.data('id');
+            const outer_wrapper = $scope.find('.ae-swiper-outer-wrapper');
+            const swiper_settings = outer_wrapper.data('swiper-settings');
+            new _base__WEBPACK_IMPORTED_MODULE_0__/* .SwiperBase */ .YR(swiper_settings, wid);
+        }
+            
+    };
+
+    $(window).on( 'elementor/frontend/init', function() {
+        elementorFrontend.hooks.addAction('frontend/element_ready/ae-taxonomy-blocks.card', AeTaxonomyBlocks);
+        elementorFrontend.hooks.addAction('frontend/element_ready/ae-taxonomy-blocks.classic', AeTaxonomyBlocks);
+    });
+})(jQuery);
+
+/***/ },
+
+/***/ 532
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
 
 // EXPORTS
-__webpack_require__.d(__webpack_exports__, "isEditMode", function() { return /* binding */ isEditMode; });
-__webpack_require__.d(__webpack_exports__, "SwiperBase", function() { return /* binding */ SwiperBase; });
+__webpack_require__.d(__webpack_exports__, {
+  YR: () => (/* binding */ SwiperBase),
+  Rz: () => (/* binding */ followAeUrl)
+});
 
-// CONCATENATED MODULE: ./node_modules/@wordpress/hooks/build-module/validateNamespace.js
+// UNUSED EXPORTS: isEditMode
+
+;// ./node_modules/@wordpress/hooks/build-module/validateNamespace.js
 /**
  * Validate a namespace string.
  *
@@ -121,9 +897,9 @@ function validateNamespace(namespace) {
   return true;
 }
 
-/* harmony default export */ var build_module_validateNamespace = (validateNamespace);
+/* harmony default export */ const build_module_validateNamespace = (validateNamespace);
 //# sourceMappingURL=validateNamespace.js.map
-// CONCATENATED MODULE: ./node_modules/@wordpress/hooks/build-module/validateHookName.js
+;// ./node_modules/@wordpress/hooks/build-module/validateHookName.js
 /**
  * Validate a hookName string.
  *
@@ -155,9 +931,9 @@ function validateHookName(hookName) {
   return true;
 }
 
-/* harmony default export */ var build_module_validateHookName = (validateHookName);
+/* harmony default export */ const build_module_validateHookName = (validateHookName);
 //# sourceMappingURL=validateHookName.js.map
-// CONCATENATED MODULE: ./node_modules/@wordpress/hooks/build-module/createAddHook.js
+;// ./node_modules/@wordpress/hooks/build-module/createAddHook.js
 /**
  * Internal dependencies
  */
@@ -253,9 +1029,9 @@ function createAddHook(hooks) {
   };
 }
 
-/* harmony default export */ var build_module_createAddHook = (createAddHook);
+/* harmony default export */ const build_module_createAddHook = (createAddHook);
 //# sourceMappingURL=createAddHook.js.map
-// CONCATENATED MODULE: ./node_modules/@wordpress/hooks/build-module/createRemoveHook.js
+;// ./node_modules/@wordpress/hooks/build-module/createRemoveHook.js
 /**
  * Internal dependencies
  */
@@ -338,9 +1114,9 @@ function createRemoveHook(hooks, removeAll) {
   };
 }
 
-/* harmony default export */ var build_module_createRemoveHook = (createRemoveHook);
+/* harmony default export */ const build_module_createRemoveHook = (createRemoveHook);
 //# sourceMappingURL=createRemoveHook.js.map
-// CONCATENATED MODULE: ./node_modules/@wordpress/hooks/build-module/createHasHook.js
+;// ./node_modules/@wordpress/hooks/build-module/createHasHook.js
 /**
  * Returns a function which, when invoked, will return whether any handlers are
  * attached to a particular hook.
@@ -372,50 +1148,9 @@ function createHasHook(hooks) {
   };
 }
 
-/* harmony default export */ var build_module_createHasHook = (createHasHook);
+/* harmony default export */ const build_module_createHasHook = (createHasHook);
 //# sourceMappingURL=createHasHook.js.map
-// CONCATENATED MODULE: ./node_modules/@babel/runtime/helpers/esm/arrayLikeToArray.js
-function _arrayLikeToArray(arr, len) {
-  if (len == null || len > arr.length) len = arr.length;
-
-  for (var i = 0, arr2 = new Array(len); i < len; i++) {
-    arr2[i] = arr[i];
-  }
-
-  return arr2;
-}
-// CONCATENATED MODULE: ./node_modules/@babel/runtime/helpers/esm/arrayWithoutHoles.js
-
-function _arrayWithoutHoles(arr) {
-  if (Array.isArray(arr)) return _arrayLikeToArray(arr);
-}
-// CONCATENATED MODULE: ./node_modules/@babel/runtime/helpers/esm/iterableToArray.js
-function _iterableToArray(iter) {
-  if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter)) return Array.from(iter);
-}
-// CONCATENATED MODULE: ./node_modules/@babel/runtime/helpers/esm/unsupportedIterableToArray.js
-
-function _unsupportedIterableToArray(o, minLen) {
-  if (!o) return;
-  if (typeof o === "string") return _arrayLikeToArray(o, minLen);
-  var n = Object.prototype.toString.call(o).slice(8, -1);
-  if (n === "Object" && o.constructor) n = o.constructor.name;
-  if (n === "Map" || n === "Set") return Array.from(o);
-  if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);
-}
-// CONCATENATED MODULE: ./node_modules/@babel/runtime/helpers/esm/nonIterableSpread.js
-function _nonIterableSpread() {
-  throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-}
-// CONCATENATED MODULE: ./node_modules/@babel/runtime/helpers/esm/toConsumableArray.js
-
-
-
-
-function _toConsumableArray(arr) {
-  return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread();
-}
-// CONCATENATED MODULE: ./node_modules/@wordpress/hooks/build-module/createRunHook.js
+;// ./node_modules/@wordpress/hooks/build-module/createRunHook.js
 
 
 /**
@@ -449,7 +1184,8 @@ function createRunHook(hooks, returnFirstArg) {
     hooks[hookName].runs++;
     var handlers = hooks[hookName].handlers; // The following code is stripped from production builds.
 
-    if (false) {}
+    if (false) // removed by dead control flow
+{}
 
     for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
       args[_key - 1] = arguments[_key];
@@ -485,9 +1221,9 @@ function createRunHook(hooks, returnFirstArg) {
   };
 }
 
-/* harmony default export */ var build_module_createRunHook = (createRunHook);
+/* harmony default export */ const build_module_createRunHook = (createRunHook);
 //# sourceMappingURL=createRunHook.js.map
-// CONCATENATED MODULE: ./node_modules/@wordpress/hooks/build-module/createCurrentHook.js
+;// ./node_modules/@wordpress/hooks/build-module/createCurrentHook.js
 /**
  * Returns a function which, when invoked, will return the name of the
  * currently running hook, or `null` if no hook of the given type is currently
@@ -514,9 +1250,9 @@ function createCurrentHook(hooks) {
   };
 }
 
-/* harmony default export */ var build_module_createCurrentHook = (createCurrentHook);
+/* harmony default export */ const build_module_createCurrentHook = (createCurrentHook);
 //# sourceMappingURL=createCurrentHook.js.map
-// CONCATENATED MODULE: ./node_modules/@wordpress/hooks/build-module/createDoingHook.js
+;// ./node_modules/@wordpress/hooks/build-module/createDoingHook.js
 /**
  * Returns a function which, when invoked, will return whether a hook is
  * currently being executed.
@@ -546,9 +1282,9 @@ function createDoingHook(hooks) {
   };
 }
 
-/* harmony default export */ var build_module_createDoingHook = (createDoingHook);
+/* harmony default export */ const build_module_createDoingHook = (createDoingHook);
 //# sourceMappingURL=createDoingHook.js.map
-// CONCATENATED MODULE: ./node_modules/@wordpress/hooks/build-module/createDidHook.js
+;// ./node_modules/@wordpress/hooks/build-module/createDidHook.js
 /**
  * Internal dependencies
  */
@@ -579,9 +1315,9 @@ function createDidHook(hooks) {
   };
 }
 
-/* harmony default export */ var build_module_createDidHook = (createDidHook);
+/* harmony default export */ const build_module_createDidHook = (createDidHook);
 //# sourceMappingURL=createDidHook.js.map
-// CONCATENATED MODULE: ./node_modules/@wordpress/hooks/build-module/createHooks.js
+;// ./node_modules/@wordpress/hooks/build-module/createHooks.js
 /**
  * Internal dependencies
  */
@@ -625,9 +1361,9 @@ function createHooks() {
   };
 }
 
-/* harmony default export */ var build_module_createHooks = (createHooks);
+/* harmony default export */ const build_module_createHooks = (createHooks);
 //# sourceMappingURL=createHooks.js.map
-// CONCATENATED MODULE: ./node_modules/@wordpress/hooks/build-module/index.js
+;// ./node_modules/@wordpress/hooks/build-module/index.js
 /**
  * Internal dependencies
  */
@@ -650,12 +1386,12 @@ var _createHooks = build_module_createHooks(),
     doingFilter = _createHooks.doingFilter,
     didAction = _createHooks.didAction,
     didFilter = _createHooks.didFilter,
-    build_module_actions = _createHooks.actions,
-    build_module_filters = _createHooks.filters;
+    actions = _createHooks.actions,
+    filters = _createHooks.filters;
 
 
 //# sourceMappingURL=index.js.map
-// CONCATENATED MODULE: ./src/js/base.js
+;// ./src/js/base.js
 
 
 window.aep = {
@@ -665,6 +1401,28 @@ window.aep = {
 const isEditMode = () => {
     return false;
 }
+
+// Follows a Dynamic Link only when it is an http(s), mailto, tel or relative URL.
+const followAeUrl = (url, newWindow) => {
+    if (!url) {
+        return;
+    }
+    let parsed;
+    try {
+        parsed = new URL(String(url), window.location.href);
+    } catch (e) {
+        return;
+    }
+    if (['http:', 'https:', 'mailto:', 'tel:'].indexOf(parsed.protocol) === -1) {
+        return;
+    }
+    if (newWindow) {
+        window.open(parsed.href);
+    } else {
+        window.location.href = parsed.href;
+    }
+};
+window.aep.followAeUrl = followAeUrl;
 
 class SwiperBase{
 
@@ -927,11 +1685,7 @@ class SwiperBase{
                         } else {
                             const url = jQuery(wrapper).data('ae-url');
                             if (url !== undefined) {
-                                if (jQuery(wrapper).data('ae-url') && jQuery(wrapper).hasClass('ae-new-window-yes')) {
-                                    window.open(jQuery(wrapper).data('ae-url'));
-                                } else {
-                                    location.href = jQuery(wrapper).data('ae-url');
-                                }
+                                followAeUrl(url, jQuery(wrapper).hasClass('ae-new-window-yes'));
                             }
                         }
                     });
@@ -985,11 +1739,7 @@ class SwiperBase{
                     } else {
                         const url = jQuery(wrapper).data('ae-url');
                         if (url !== undefined) {
-                            if (jQuery(wrapper).data('ae-url') && jQuery(wrapper).hasClass('ae-new-window-yes')) {
-                                window.open(jQuery(wrapper).data('ae-url'));
-                            } else {
-                                location.href = jQuery(wrapper).data('ae-url');
-                            }
+                            followAeUrl(url, jQuery(wrapper).hasClass('ae-new-window-yes'));
                         }
                     }
                 });
@@ -1039,1346 +1789,10 @@ class SwiperBase{
     }
 }
 
-/***/ }),
-/* 1 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
+/***/ },
 
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(0);
-
-
-const BgSliderHandler = ( $scope , $ ) => {
-    
-    let wid = $scope.data('id');
-    let ae_slider_id = $scope.data('ae_slider');
-    let slider_images;
-    let aepro_slides = [];
-    let aepro_slides_json = [];
-    let aepro_transition;
-    let aepro_animation;
-    let aepro_custom_overlay;
-    let aepro_overlay;
-    let aepro_cover;
-    let aepro_delay;
-    let aepro_timer;
-    let slider_wrapper;
-    if ($scope.children('.aepro-section-bs').children('.aepro-section-bs-inner').hasClass('edit-mode')) {
-        slider_wrapper = $scope.children('.aepro-section-bs').children('.aepro-section-bs-inner');
-        slider_images = slider_wrapper.data('aepro-bg-slider');
-        aepro_transition = slider_wrapper.data('aepro-bg-slider-transition');
-        aepro_animation = slider_wrapper.data('aepro-bg-slider-animation');
-        aepro_custom_overlay = slider_wrapper.data('aepro-bg-custom-overlay');
-        aepro_cover = slider_wrapper.data('aepro-bg-slider-cover');
-        aepro_delay = slider_wrapper.data('aepro-bs-slider-delay');
-        aepro_timer = slider_wrapper.data('aepro-bs-slider-timer');
-
-        if(aepro_custom_overlay == 'yes'){
-            aepro_overlay = aepro.plugin_url + '/includes/assets/lib/vegas/overlays/' + slider_wrapper.data('aepro-bg-slider-overlay');
-        }else{
-            if(slider_wrapper.data('aepro-bg-slider-overlay')){
-                aepro_overlay = aepro.plugin_url + '/includes/assets/lib/vegas/overlays/' + slider_wrapper.data('aepro-bg-slider-overlay');
-            }else{
-                aepro_overlay = aepro.plugin_url + '/includes/assets/lib/vegas/overlays/' + slider_wrapper.data('aepro-bg-slider-overlay');
-            }
-        }
-
-        if(typeof slider_images != 'undefined'){
-            aepro_slides = slider_images.split(",");
-
-            jQuery.each(aepro_slides,function(key,value){
-                var slide = [];
-                slide.src = value;
-                aepro_slides_json.push(slide);
-            });
-
-            slider_wrapper.vegas({
-                slides: aepro_slides_json,
-                transition:aepro_transition,
-                animation: aepro_animation,
-                overlay: aepro_overlay,
-                cover: aepro_cover,
-                delay: aepro_delay,
-                timer: aepro_timer,
-                init: function(){
-                    if(aepro_custom_overlay == 'yes') {
-                        var ob_vegas_overlay = slider_wrapper.children('.vegas-overlay');
-                        ob_vegas_overlay.css('background-image', '');
-                    }
-                }
-            });
-
-        }
-    } else {
-        if (ae_slider_id) {
-            slider_wrapper = jQuery(".elementor-element-" + wid + "[data-ae_slider='" + ae_slider_id + "']").children('.aepro-section-bs').children('.aepro-section-bs-inner');
-            aepro_slides = slider_wrapper.data('aepro-bg-slider');
-            if (aepro_slides) {
-                slider_images = aepro_slides.slides;
-                aepro_transition = aepro_slides.transition;
-                aepro_animation = aepro_slides.animation;
-                aepro_overlay = aepro_slides.overlay;
-                aepro_custom_overlay = aepro_slides.overlay;
-                aepro_cover = aepro_slides.cover;
-                aepro_delay = aepro_slides.delay;
-                aepro_timer = aepro_slides.timer;
-                if (typeof slider_images != 'undefined') {
-            
-
-                    slider_wrapper.vegas({
-                        slides: slider_images,
-                        transition: aepro_transition,
-                        animation: aepro_animation,
-                        overlay: aepro_overlay,
-                        cover: aepro_cover,
-                        delay: aepro_delay,
-                        timer: aepro_timer,
-                        init: function () {
-                            if (aepro_custom_overlay == 'yes') {
-                                var ob_vegas_overlay = slider_wrapper.children('.vegas-overlay');
-                                ob_vegas_overlay.css('background-image', aepro_overlay);
-                            }
-                        }
-                    });
-
-                }
-            }
-        }
-    }
-};
-
-const DynamicBgHandler = function ($scope, $) {
-    var scope_id = $scope.data('id');
-    const dynamicBackground = $scope.find('.dynamic-background').data('dynamic_bg');
-    if ($scope.hasClass("elementor-element-edit-mode")) {
-        var data = {
-            post_id : aepro.queried_page.ID,
-            action: 'ae_repeater_data',
-            nonce: aepro.aep_nonce
-        }
-   
-        if (dynamicBackground) {
-            if (dynamicBackground.acf_field_type == 'repeater') {
-                //For Repeater Background Image
-                if (dynamicBackground.show_featured_bg == 'yes' && dynamicBackground.bg_source == 'custom_field') {
-            
-                    let fieldName = dynamicBackground.cf_field_key;
-                    let imageSize = dynamicBackground.image_size;
-
-                    data['fieldType'] = 'image';
-                    data['image_size'] = imageSize;
-                    data['fieldName'] = fieldName;
-                    jQuery.ajax({
-                        url: aepro.ajaxurl,
-                        dataType: 'json',
-                        data: data,
-                        
-                        method: 'POST',
-                        success: function (res) {
-                            if (res.data) {
-                                if (res.data['field_type'] == 'image')
-                                    $scope.css('background-image', 'url(' + res.data['value'][0] + ')');
-                            }
-                            
-                        }
-                    });
-                }
-
-                //For Repeater Background Color
-                if (dynamicBackground.enable_bg_color == 'yes' && dynamicBackground.bg_color_source == 'custom_field') {
-                    let fieldName = dynamicBackground.cf_color_field_key;
-
-                    data['fieldType'] = 'color';
-                    data['fieldName'] = fieldName;
-                    jQuery.ajax({
-                        url: aepro.ajaxurl,
-                        dataType: 'json',
-                        data: data,
-                    
-                        method: 'POST',
-                        success: function (res) {
-                            if (res.data) {
-                                if (res.data['field_type'] == 'color')
-                                    $scope.css('background-color', res.data['value']);
-                            }
-                        }
-                    });
-                }
-            }
-
-            //For Flexible Background Color
-            if (dynamicBackground.acf_field_type == 'flexible_content') {
-                if (dynamicBackground.show_featured_bg == 'yes' && dynamicBackground.bg_source == 'custom_field') {
-                    if (dynamicBackground.bg_flexible_field == 'yes') {
-                        let flexibleField = dynamicBackground.cf_field_key;
-                        let fieldName = dynamicBackground.flex_sub_field;
-                        let imageSize = dynamicBackground.image_size;
-                        data['flexible_field'] = flexibleField;
-
-                        data['fieldType'] = 'image';
-                        data['image_size'] = imageSize;
-                        data['fieldName'] = fieldName;
-                        jQuery.ajax({
-                            url: aepro.ajaxurl,
-                            dataType: 'json',
-                            data: data,
-                        
-                            method: 'POST',
-                            success: function (res) {
-                                if (res.data) {
-                                    if (res.data['field_type'] == 'image')
-                                        $scope.css('background-image', 'url(' + res.data['value'][0] + ')');
-                                }
-                            
-                            }
-                        });
-                    }
-                }
-            
-                //For Flexible Background Color
-                if (dynamicBackground.enable_bg_color == 'yes' && dynamicBackground.bg_color_source == 'custom_field') {
-                    if (dynamicBackground.bg_color_flexible_field == 'yes') {
-                        let flexibleField = dynamicBackground.cf_color_field_key;
-                        let fieldName = dynamicBackground.flex_color_sub_field;
-                        data['flexible_field'] = flexibleField;
-
-                        data['fieldType'] = 'color';
-                        data['fieldName'] = fieldName;
-                        jQuery.ajax({
-                            url: aepro.ajaxurl,
-                            dataType: 'json',
-                            data: data,
-                        
-                            method: 'POST',
-                            success: function (res) {
-                                if (res.data) {
-                                    if (res.data['field_type'] == 'color')
-                                        $scope.css('background-color', res.data['value']);
-                                }
-                            
-                            }
-                        });
-                    }
-                }
-            }
-        }
-        
-    }   
-     
-    
-
-    //Dynamic Background Image
-    if ( $scope.data( 'ae-bg' ) ){
-        $scope.css('background-image','url(' + $scope.data( 'ae-bg' ) + ')');
-    }
-
-    //Dynamic Background Color
-    if ($scope.data('ae-bg-color')) {
-        $scope.css('background-color', $scope.data( 'ae-bg-color' ));
-    }
-
-    // TODO:: Add BGSLIDER
-    BgSliderHandler( $scope , $);
-
-    if(elementorFrontend.isEditMode()){
-        return;
-    }
-
-    if($scope.parents('.ae-carousel-yes').length > 0){
-        return;
-    }
-
-    if($scope.parents('.facetwp-template ').length > 0 ) {
-        return;
-    }
-
-
-    if ( $scope.data( 'ae-url' ) && $scope.hasClass('ae-link-yes') ){
-        $scope.on('click', function (e) {
-            if ( $scope.data( 'ae-url' ) && $scope.hasClass('ae-new-window-yes') ) {
-                window.open($scope.data('ae-url'));
-            }else{
-                location.href = $scope.data('ae-url');
-            }
-        })
-    }
-};
-
-/* harmony default export */ __webpack_exports__["default"] = (DynamicBgHandler);
-
-( function( $ ) {
-
-    $(window).on( 'elementor/frontend/init', function() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/global', DynamicBgHandler);
-    });
-})(jQuery);
-
-/***/ }),
-/* 2 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-const createHTMLMapMarker = ({ OverlayView = google.maps.OverlayView, ...args}) => {
-  class HTMLMapMarker extends OverlayView {
-    constructor() {
-      super();
-      this.position = args.position;
-      this.html = args.html;
-      this.markerIndex = args.markerIndex;
-      this.animation = args.animation;
-      this.setMap(args.map);
-    }
-
-    createDiv() {
-      this.div = document.createElement("div");
-      this.div.classList.add('ae-map-marker-icon-wrapper');
-      this.div.style.position = "absolute";
-      if (this.html) {
-        this.div.innerHTML = this.html;
-      }
-      google.maps.event.addDomListener(this.div, "click", event => {
-        google.maps.event.trigger(this, "click");
-      });
-    }
-
-    appendDivToOverlay() {
-      const panes = this.getPanes();
-      panes.overlayImage.appendChild(this.div);
-    }
-
-    getPopup() {
-      return document.querySelector('#infowindow-' + this.markerIndex);
-    }
-
-    positionDiv() {
-      const point = this.getProjection().fromLatLngToDivPixel(this.position);
-      //let offset = 50;
-      if (point) {
-        //this.div.style.left = `${point.x - 12}px`;
-        //this.div.style.top = `${point.y - offset}px`;
-        this.div.style.left = `${point.x}px`;
-        this.div.style.top = `${point.y}px`;
-      }
-    }
-
-    draw() {
-      if (!this.div) {
-        this.createDiv();
-        this.appendDivToOverlay();
-        this.addAnimation();
-      }
-      this.positionDiv();
-    }
-
-    addAnimation() {
-      this.div.classList.add(this.animation);
-    }
-
-    removeAnimation() {
-      this.div.classList.remove(this.animation);
-    }
-
-    toggleAnimation() {
-      this.div.classList.toggle(this.animation);
-    }
-
-    remove() {
-      if (this.div) {
-        this.div.parentNode.removeChild(this.div);
-        this.div = null;
-      }
-    }
-
-    getPosition() {
-      return this.position;
-    }
-
-    getDraggable() {
-      return false;
-	}
-	  
-	getVisible() {
-   		return true;
-  	}
-  }
-
-  return new HTMLMapMarker();
-};
-
-/* harmony default export */ __webpack_exports__["default"] = (createHTMLMapMarker);
-
-
-/***/ }),
-/* 3 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-const customOverlay =  ({ OverlayView = google.maps.OverlayView, ...args}) => {
-  class CustomOverlay extends OverlayView {
-    constructor() {
-      super();
-      this.position = args.position;
-      this.html = args.html;
-      this.markerIndex = args.markerIndex;
-      this.setMap(args.map);
-    }
-
-    createDiv() {
-      this.div = document.createElement("div");
-      this.div.classList.add('ae-map-infowindow-wrapper');
-      this.div.style.position = "absolute";
-      if (this.html) {
-        this.div.innerHTML = this.html;
-      }
-    }
-
-    appendDivToOverlay() {
-      const panes = this.getPanes();
-      panes.overlayImage.appendChild(this.div);
-    }
-
-    positionDiv() {
-      const point = this.getProjection().fromLatLngToDivPixel(this.position);
-      //let offset = 50;
-      if (point) {
-        //this.div.style.left = `${point.x - 12}px`;
-        //this.div.style.top = `${point.y - offset}px`;
-        this.div.style.left = `${point.x}px`;
-        this.div.style.top = `${point.y}px`;
-      }
-    }
-
-    draw() {
-      if (!this.div) {
-        this.createDiv();
-        this.appendDivToOverlay();
-      }
-      this.positionDiv();
-    }
-
-    remove() {
-      if (this.div) {
-        this.div.parentNode.removeChild(this.div);
-        this.div = null;
-      }
-    }
-
-    getPosition() {
-      return this.position;
-    }
-
-    getDraggable() {
-      return false;
-    }
-  }
-
-  return new CustomOverlay();
-};
-
-/* harmony default export */ __webpack_exports__["default"] = (customOverlay);
-
-
-/***/ }),
-/* 4 */
-/***/ (function(module, exports, __webpack_require__) {
-
-__webpack_require__(0);
-__webpack_require__(5);
-__webpack_require__(6);
-__webpack_require__(7);
-__webpack_require__(8);
-__webpack_require__(9);
-__webpack_require__(10);
-__webpack_require__(11);
-__webpack_require__(12);
-__webpack_require__(13);
-__webpack_require__(14);
-__webpack_require__(15);
-__webpack_require__(16);
-__webpack_require__(17);
-__webpack_require__(18);
-__webpack_require__(3);
-__webpack_require__(19);
-__webpack_require__(1);
-__webpack_require__(20);
-__webpack_require__(21);
-__webpack_require__(2);
-__webpack_require__(22);
-__webpack_require__(23);
-__webpack_require__(24);
-__webpack_require__(25);
-__webpack_require__(26);
-__webpack_require__(27);
-__webpack_require__(28);
-__webpack_require__(29);
-__webpack_require__(30);
-__webpack_require__(31);
-__webpack_require__(32);
-__webpack_require__(33);
-__webpack_require__(34);
-__webpack_require__(35);
-__webpack_require__(36);
-module.exports = __webpack_require__(37);
-
-
-/***/ }),
-/* 5 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(0);
-/* harmony import */ var _dynamic_bg__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1);
-
-
-(function($){
-    const AcfFlexibleCarousel = ( $scope , $ ) => {
-        // Carousel
-        if($scope.find('.ae-swiper-outer-wrapper').hasClass('ae-carousel-yes')) {
-            const wid = $scope.data('id');
-            const outer_wrapper = $scope.find('.ae-swiper-outer-wrapper');
-            const swiper_settings = outer_wrapper.data('swiper-settings');
-            new _base__WEBPACK_IMPORTED_MODULE_0__["SwiperBase"]( swiper_settings, wid, $scope );
-        }
-
-        if(elementorFrontend.isEditMode()){
-            
-            $scope.find('.elementor-section').each(function(){
-                elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
-            });
-
-            $scope.find('.elementor-column').each(function(){
-                elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
-            });
-        }   
-    }
-    $(window).on( 'elementor/frontend/init', function() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/ae-acf-flexible-content.carousel', AcfFlexibleCarousel);
-    });
-})( jQuery );
-
-/***/ }),
-/* 6 */
-/***/ (function(module, exports) {
-
-(function($){
-    const AcfFlexibleGrid = ( $scope , $ ) => {
-        const grid = $scope.find('.ae-acf-fc-collection');
-        // Masonry Layout
-        if($scope.find('.ae-acf-fc-outer-wrapper').hasClass('ae-acf-fc-masonry-yes')){
-             const $grid_obj = grid.masonry({
-                 horizontalOrder: true
-             });
-             $grid_obj.imagesLoaded().progress(function(){
-                 $grid_obj.masonry('layout');
-             });
-
-         }
-         if(elementorFrontend.isEditMode()){
-            
-            $scope.find('.elementor-section').each(function(){
-                elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
-            });
-
-            $scope.find('.elementor-column').each(function(){
-                elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
-            });
-        }
-    }
-    $(window).on( 'elementor/frontend/init', function() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/ae-acf-flexible-content.grid', AcfFlexibleGrid);
-    });
-})( jQuery );
-
-/***/ }),
-/* 7 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(0);
-
-
-( function( $ ) {
-
-    var ACFGalleryCarousel = function ( $scope , $ ) {
-        const outer_wrapper =  $scope.find('.ae-swiper-outer-wrapper');
-		const wid = $scope.data('id');
-        const swiper_settings = outer_wrapper.data('swiper-settings');
-
-        new _base__WEBPACK_IMPORTED_MODULE_0__["SwiperBase"]( swiper_settings, wid, $scope);
-    };
-
-    $(window).on( 'elementor/frontend/init', function() {
-        elementorFrontend.hooks.addAction( 'frontend/element_ready/ae-acf-gallery.carousel', 	 ACFGalleryCarousel );
-    });
-
-})( jQuery );
-
-
-
-/***/ }),
-/* 8 */
-/***/ (function(module, exports) {
-
-(function($){
-    const ACFGalleryGrid = ( $scope , $ ) => {
-        var $wrapper = $scope.find('.ae-grid-wrapper');
-        if($scope.find('.ae-grid-wrapper').hasClass('ae-masonry-yes')){
-            var grid = $scope.find('.ae-grid');
-            var $grid_obj = grid.masonry({
-            });
-
-            $grid_obj.imagesLoaded().progress(function(){
-                $grid_obj.masonry('layout');
-            });
-        }
-        if(!$wrapper.hasClass('ae-hover-direction-effect')) {
-            $scope.find('.ae-grid-item').hover(function(){
-                $(this).find('.ae-grid-overlay').addClass('animated');
-            });
-         }
-        if($wrapper.hasClass('ae-hover-direction-effect')){
-            const  overlay_speed = parseInt($wrapper.attr('data-overlay-speed'));
-            $scope.find('.ae-grid-item').hover(function () {
-                $(this).find('.ae-grid-overlay').addClass('aep-overlay');
-            });
-            
-            $wrapper.find('.ae-grid-item' ).hoverdir({
-                speed: overlay_speed,
-                hoverElem : '.ae-grid-overlay'
-            });
-        };
-    };
-
-    $(window).on( 'elementor/frontend/init', function() {
-       
-        elementorFrontend.hooks.addAction('frontend/element_ready/ae-acf-gallery.grid', ACFGalleryGrid);
-    });
-})(jQuery);
-
-
-
-/***/ }),
-/* 9 */
-/***/ (function(module, exports) {
-
-(function($){
-    const ACFGalleryJustified = ( $scope , $ ) => {
-        var $wrapper = $scope.find('.ae-jg-wrapper');
-        if(!$wrapper.hasClass('justified-gallery')){
-            return;
-        }
-        if($scope.find('.justified-gallery')){
-            const grid_wrap = $scope.find('.justified-gallery');
-            const jg_settings = grid_wrap.data('jg-settings');
-            const rowHeight = (jg_settings.row_height.size === '') ? 200 :jg_settings.row_height.size;
-            const gap = (jg_settings.gap.size === '') ? 10 :jg_settings.gap.size;
-            const max_row = (jg_settings.max_row === '') ? 0 :jg_settings.max_row;
-            const last_row = jg_settings.last_row;
-            
-            $(grid_wrap).justifiedGallery({
-                rowHeight: rowHeight, 
-                margins: gap,
-                lastRow: last_row,
-                maxRowsCount : max_row,
-                cssAnimation: true,
-                captions : false,
-            });
-            if(!$wrapper.hasClass('ae-hover-direction-effect')) {
-                $scope.find('.ae-jg-item-inner').hover(function(){
-                    $(this).find('.ae-grid-overlay').addClass('animated');
-                });
-             }
-             if($wrapper.hasClass('ae-hover-direction-effect')){
-                const  overlay_speed = parseInt($wrapper.attr('data-overlay-speed'));
-                $scope.find('.ae-jg-item-inner').hover(function () {
-                    $(this).find('.ae-grid-overlay').addClass('aep-overlay');
-                });
-                
-                $wrapper.find('.ae-jg-item-inner').hoverdir({
-                        speed: overlay_speed,
-                        hoverElem : '.ae-grid-overlay'
-                });
-                
-            };
-        }
-    }; 
-
-    $(window).on( 'elementor/frontend/init', function() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/ae-acf-gallery.justified', ACFGalleryJustified);
-    });
-})(jQuery);
-
-/***/ }),
-/* 10 */
-/***/ (function(module, exports) {
-
-(function($){
-    const ACFGallerySmartGrid = ( $scope , $ ) => {
-        var $wrapper = $scope.find('.ae-acf-gallery-layout-smart-grid');
-        if ($scope.find('.ae-acf-gallery-layout-smart-grid')) {
-            let grid_wrapper = $scope.find('.ae-grid-wrapper');
-            let ae_grid = grid_wrapper.find('.ae-grid');
-            let ae_grid_smart = grid_wrapper.find('.ae-grid-smart');
-            if (($('body').data('elementor-device-mode') == 'tablet' || $('body').hasClass('elementor-device-tablet'))
-                || ($('body').data('elementor-device-mode') == 'mobile' || $('body').hasClass('elementor-device-mobile'))) {
-                $(ae_grid_smart).prepend(ae_grid.html());
-                ae_grid.hide();
-            }
-        }
-
-        if(!$wrapper.hasClass('ae-hover-direction-effect')) {
-            $scope.find('.ae-grid-item').hover(function(){
-                $(this).find('.ae-grid-overlay').addClass('animated');
-            });
-         }
-        if($wrapper.hasClass('ae-hover-direction-effect')){
-            const  overlay_speed = parseInt($wrapper.attr('data-overlay-speed'));
-            $scope.find('.ae-grid-item-inner').hover(function () {
-                $(this).find('.ae-grid-overlay').addClass('aep-overlay');
-            });
-            
-            $wrapper.find('.ae-grid-item-inner' ).hoverdir({
-                    speed: overlay_speed,
-                    hoverElem : '.ae-grid-overlay'
-            });
-           
-        };
-    };
-
-
-    $(window).on( 'elementor/frontend/init', function() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/ae-acf-gallery.smart_grid', ACFGallerySmartGrid);
-    });
-})(jQuery);
-
-
-
-/***/ }),
-/* 11 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _dynamic_bg__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(1);
-
-(function ($) {
-
-    const ACFRepeaterAccordionHandler = ($scope, $) => {
-        const tid = $scope.find('.ae-accordion').data('tab-id');
-        const title = $scope.find('[data-tab-id="' + tid + '"] > .ae-accordion-item > .elementor-tab-title.ae-tab-title');
-        const speed = $scope.find('.ae-accordion[data-tab-id="' + tid + '"]').data('transition-speed');
-        const expand_button = $scope.find('[data-tab-id="' + tid + '"] .ae-accordion-toggle-button.expand');
-        const collapse_button = $scope.find('[data-tab-id="' + tid + '"] .ae-accordion-toggle-button.collapse');
-        let acc_status = 'start';
-        (title).on('click', function (e) {
-            e.preventDefault();
-            collapse_button.removeClass('active');
-            expand_button.removeClass('active');
-            acc_status = 'start';
-            const $this = $(this);
-            if ($this.hasClass("ae-active")) {
-                $this.removeClass("ae-active");
-                $this.next().slideUp(speed);
-            } else {
-                $this
-                    .parent()
-                    .parent()
-                    .find(".elementor-tab-title.ae-tab-title")
-                    .removeClass("ae-active");
-                $this
-                    .parent()
-                    .parent()
-                    .find(".ae-tab-content.ae-acf-repeater-accordion")
-                    .slideUp(speed);
-                $this.toggleClass("ae-active");
-                //$this.next().css({ opacity: '0' });
-                $this.next().slideDown(speed, 'linear', function () {
-                    $this.next().css({ opacity: '1'});
-                    /* $this.next().find('.elementor-section').each(function () {
-                        elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
-                    });
-
-                    $this.next().find('.elementor-column').each(function(){
-                        elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
-                    });
-                    
-                    $this.next().find('.elementor-widget').each(function(){
-                        elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
-                    }); */
-                });
-            }
-            if ('undefined' !== typeof $this.data('hashtag')) {
-                window.location.hash = $this.data('hashtag');
-            }
-
-            // setTimeout(function () {
-                /* Initialise ACF Gallery on Ajax */
-               /*  $this.siblings('.ae-tab-content').find('.elementor-widget-ae-acf-gallery').each(function () {
-                    elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
-                });
-                 
-                $this.siblings('.ae-tab-content').find('[data-widget_type="ae-post-blocks-adv.carousel"]').each(function () {
-                    elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
-                }); */
-                 
-                
-             //}, 50);
-        });
-        (expand_button).on('click',function(e){
-            e.preventDefault();
-            const $this = $(this);
-            var role = $(this).data('role');
-            if(acc_status == role){
-                return;
-            }else{
-                acc_status = role;
-                collapse_button.removeClass('active');
-                $this.toggleClass('active');
-                title.each(function(index,element){
-                    $(element).addClass('ae-active');
-                    var content = $(element).next();
-                    content.slideDown(speed);
-                    content.addClass('ae-active');
-                });
-            }
-        });
-        (collapse_button).on('click',function(e){
-            e.preventDefault();
-            const $this = $(this);
-            var role = $(this).data('role');
-            if(acc_status == role){
-                return;
-            } else {
-                acc_status = role;
-                expand_button.removeClass('active');
-                $this.toggleClass('active');
-                title.each(function (index, element) {
-                    $(element).removeClass('ae-active'); 
-                    var content = $(element).next();
-                    content.slideUp(speed);
-                    //content.removeClass('ae-active');
-                });
-            }
-        });
-
-        let $hashtag = window.location.hash.substring(1);
-        if ($hashtag) {
-            let $tab = title.filter('[data-hashtag="' + $hashtag + '"]');
-            if ($tab.length > 0) {
-                if (!$tab.hasClass('ae-active')) {
-                    jQuery($tab).trigger('click');
-                }
-                let $tab_offset = parseInt(jQuery($tab).offset().top);
-                jQuery('html, body').animate({
-                    scrollTop: $tab_offset - 100
-                }, 1000);
-            }
-		}
-		
-		//Refresh Dynamic BG in Edit Mode
-		if (elementorFrontend.isEditMode()) {
-            const sections = $scope.find('.elementor-section');
-            $.each(sections, function (key, $section) {
-                Object(_dynamic_bg__WEBPACK_IMPORTED_MODULE_0__["default"])($($section), $);
-            });
-
-            const columns = $scope.find('.elementor-column');
-            $.each(columns, function (key, $column) {
-                Object(_dynamic_bg__WEBPACK_IMPORTED_MODULE_0__["default"])($($column), $);
-            });
-        }
-    };
-
-    $(window).on( 'elementor/frontend/init', function() {
-        elementorFrontend.hooks.addAction( 'frontend/element_ready/ae-acf-repeater.accordion',  ACFRepeaterAccordionHandler );
-    });
-
-})(jQuery);
-
-/***/ }),
-/* 12 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(0);
-/* harmony import */ var _dynamic_bg__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1);
-
-
-(function ($) {
-	$(window).on('elementor/frontend/init', function () {
-		var ModuleHandler = elementorModules.frontend.handlers.Base,
-			ACFRepeaterDefaultHandler;
-		ACFRepeaterDefaultHandler = ModuleHandler.extend({
-			getDefaultSettings: function getDefaultSettings() {
-				return {
-					selectors: {
-						container: '.ae-acf-repeater-wrapper',
-						item: '.ae-acf-repeater-item:not(.ae-hide)',
-						grid_gap: '.grid-gap',
-						swiper_wrapper: '.ae-swiper-outer-wrapper',
-					},
-					settings: this.getElementSettings(),
-				};
-			},
-			getDefaultElements: function getDefaultElements() {
-				const selectors = this.getSettings('selectors');
-				return {
-					container: this.$element.find(selectors.container),
-					items: this.$element.find(selectors.item),
-					grid_gap: this.$element.find(selectors.grid_gap),
-					swiper_wrapper: this.$element.find(selectors.swiper_wrapper),
-				};
-			},
-			onInit: function onInit() {
-				const { container } = this.getDefaultElements();
-				const that = this;
-				container.imagesLoaded().done(function () {
-					that.runMasonry();
-				});
-
-				window.addEventListener('resize', this.runMasonry.bind(this));
-
-				this.runPager();
-				this.runSwiper();
-				this.runLoadMore();
-
-				//Refresh Dynamic BG in Edit Mode
-				if (elementorFrontend.isEditMode()) {
-					const sections = this.$element.find('.elementor-section');
-					$.each(sections, function (key, $section) {
-						Object(_dynamic_bg__WEBPACK_IMPORTED_MODULE_1__["default"])($($section), $);
-					});
-
-					const columns = this.$element.find('.elementor-column');
-					$.each(columns, function (key, $column) {
-						Object(_dynamic_bg__WEBPACK_IMPORTED_MODULE_1__["default"])($($column), $);
-					});
-				}
-			},
-			onElementChange: function onElementChange(propertyName) {
-				if (propertyName === 'item_row_gap') {
-					this.runMasonry();
-				}
-			},
-			runLoadMore: function runLoadMore() {
-				const { settings } = this.getSettings();
-				if (settings.grid_pagination != 'yes') return;
-				const $scope = this.$element;
-				const { container } = this.getDefaultElements();
-				let load_more_wrapper = $scope.find('.ae-load-more-wrapper');
-				const number_of_pages = load_more_wrapper.data('page-count');
-				const load_more_button = load_more_wrapper.find('.ae-load-more-button');
-				const no_load_more_text = load_more_wrapper.find('.ae-no-load-more-text');
-				const load_more_loader = load_more_wrapper.find('.ae-load-more-loader');
-				let page_num = load_more_wrapper.data('current-page');
-				let masonry = this;
-				load_more_button.on('click', function (e) {
-					e.preventDefault();
-					load_more_loader.removeClass('ae-hide');
-					if (page_num < number_of_pages) {
-						page_num = page_num + 1;
-					}
-					load_more_wrapper.attr('data-current-page', page_num);
-					let page = 'page-' + page_num;
-					let repeater_item = container.find('.ae-acf-repeater-item');
-					setTimeout(function () {
-						load_more_loader.addClass('ae-hide');
-						$(repeater_item).each(function () {
-							if ($(this).hasClass(page)) {
-								$(this).removeClass('ae-hide');
-							}
-						});
-						if (page_num == number_of_pages) {
-							load_more_button.addClass('ae-hide');
-							no_load_more_text.removeClass('ae-hide');
-						}
-						
-						masonry.runMasonry();
-					}, 1000);
-				});
-			},
-			runPager: function runPager() {
-				const { settings } = this.getSettings();
-				if (settings.grid_pagination != 'yes') return;
-				const $scope = this.$element;
-				const { container } = this.getDefaultElements();
-				let pagination_wrapper = $scope.find('.ae-pagination-wrapper');
-				const number_of_pages = pagination_wrapper.data('page-count');
-				let page_numbers = pagination_wrapper.find('.page-numbers');
-				let page_num = pagination_wrapper.data('current-page');
-				let masonry = this;
-				$(page_numbers).each(function () {
-					$(this).on('click', function (e) {
-						e.preventDefault();
-						if ($(this).hasClass('current')) {
-							return false;
-						}
-						page_num = pagination_wrapper.data('current-page');
-						if ($(this).hasClass('prev')) {
-							if (page_num > 1) {
-								page_num = page_num - 1;
-							}
-						} else if ($(this).hasClass('next')) {
-							if (page_num < number_of_pages) {
-								page_num = page_num + 1;
-							}
-						} else {
-							page_num = $(this).data('page');
-						}
-						
-						pagination_wrapper.find('.page-numbers').removeClass('current');
-						pagination_wrapper.find('.page-numbers').removeAttr('disabled');
-						pagination_wrapper.find('.page-numbers.page[data-page="' + (page_num) + '"]').addClass('current').attr('disabled', 'disabled');
-						pagination_wrapper.data('current-page', page_num);
-
-						if (page_num == 1) {
-							pagination_wrapper.find('.prev').addClass('current');
-							pagination_wrapper.find('.prev').attr('disabled', 'disabled');
-						} else if (page_num == number_of_pages) {
-							pagination_wrapper.find('.next').addClass('current');
-							pagination_wrapper.find('.next').attr('disabled', 'disabled');
-						}
-						
-						let page = 'page-' + page_num;
-
-						let repeater_item = container.find('.ae-acf-repeater-item');
-						$(repeater_item).each(function () {
-							if (!$(this).hasClass('ae-hide')) {
-								$(this).addClass('ae-hide');
-							}
-							if ($(this).hasClass(page)) {
-								$(this).removeClass('ae-hide');
-							}
-						});
-
-						if (settings['pagination_scroll_top_offset']) {
-							pagination_scroll_top_offset = settings['pagination_scroll_top_offset']['size'];
-							if (document.body.dataset.elementorDeviceMode != 'desktop') {
-								pagination_scroll_top_offset = settings['pagination_scroll_top_offset_' + document.body.dataset.elementorDeviceMode]['size'];
-							}
-							var pagination_scroll_top_offset = pagination_scroll_top_offset
-							jQuery('html,body').animate({
-								scrollTop: container.offset().top - pagination_scroll_top_offset
-							},
-								'slow');
-						}
-
-						masonry.runMasonry();
-					});
-				});
-			},
-			runMasonry: function runMasonry() {
-				const { settings } = this.getSettings();
-
-				const { container, items, grid_gap } = this.getDefaultElements();
-				if (settings.masonry_grid != 'yes') return;
-				var heights = [],
-				distanceFromTop = 0,
-				columnsCount = 3,
-				verticalSpaceBetween = 10;
-
-				distanceFromTop = container.position().top;
-				columnsCount = container.css('grid-template-columns').split(' ').length;
-				verticalSpaceBetween = grid_gap.width();
-				distanceFromTop += parseInt(container.css('margin-top'), 10);
-				
-				items.each(function (index) {
-					var row = Math.floor(index / columnsCount),
-						$item = jQuery(this),
-						itemHeight = $item[0].getBoundingClientRect().height + verticalSpaceBetween;
-					if (row) {
-						
-						var itemPosition = $item.position(),
-							indexAtRow = index % columnsCount,
-							pullHeight = itemPosition.top - distanceFromTop - heights[indexAtRow];
-						
-						//pullHeight -= parseInt($item.css('margin-top'), 10);
-						
-						pullHeight *= -1;
-						$item.css('margin-top', pullHeight + 'px');
-						heights[indexAtRow] += itemHeight;
-					} else {
-						heights.push(itemHeight);
-						$item.css('margin-top', 0);
-					}
-					$item.css('visibility', 'visible');
-					
-				});
-				
-			},
-			runSwiper: function runSwiper() {
-				const $scope = this.$element;
-				const { settings } = this.getSettings();
-				if (settings.layout_mode != 'carousel') return;
-
-				const widget_id = this.$element.data('id');
-				const { swiper_wrapper } = this.getDefaultElements();
-				const swiper_settings = swiper_wrapper.data('swiper-settings');
-				new _base__WEBPACK_IMPORTED_MODULE_0__["SwiperBase"](swiper_settings, widget_id, $scope);
-
-			},
-		});
-		elementorFrontend.hooks.addAction('frontend/element_ready/ae-acf-repeater.default', function ($scope) {
-			elementorFrontend.elementsHandler.addHandler(ACFRepeaterDefaultHandler, {
-				$element: $scope
-			  });
-		});
-	});
-})(jQuery);
-
-/***/ }),
-/* 13 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _dynamic_bg__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(1);
-
-(function ($) {
-
-    const ACFRepeaterTabsHandler = ( $scope, $ ) => {
-        tabsLoad($scope, $);
-        $(window).on('resize', function () {
-           tabsLoad($scope, $);
-        });
-    };
-
-    const tabsLoad = ($scope, $) => {
-        const tid = $scope.find('.ae-acf-repeater-tabs').data('tab-id');
-        var defaultActiveTab = $scope.find('.ae-acf-repeater-tabs').data('active-tab'),
-            $tabsTitles,
-            $tabs,
-            $active,
-            $content,
-            $counter = 0;
-
-        
-        if (document.body.dataset.elementorDeviceMode == 'mobile') {
-            $tabsTitles = $scope.find('[data-tab-id="' + tid + '"] > .ae-acf-repeater-tabs-content-wrapper > .ae-acf-repeater-tab-mobile-title');    
-        } else {
-            $tabsTitles = $scope.find('[data-tab-id="' + tid + '"] > .ae-acf-repeater-tabs-wrapper > .ae-acf-repeater-tab-desktop-title');
-        }
-        
-        $tabs = $scope.find('[data-tab-id="' + tid + '"] > .ae-acf-repeater-tabs-content-wrapper > .ae-acf-repeater-tab-content');
-
-        $counter = 1;
-
-        const activateTab = (tabIndex) => {
-            if ( $active ) {
-                $active.removeClass( 'active' );
-                $content.hide();
-            }
-
-            $active = $tabsTitles.filter( '[data-tab="' + tabIndex + '"]' );
-            $active.addClass( 'active' );
-
-            $content = $tabs.filter( '[data-tab="' + tabIndex + '"]' );
-            $content.show();
-
-           
-
-            
-            if ('undefined' !== typeof $active.data('hashtag')) {
-                window.location.hash = $active.data('hashtag');
-            }
-        };
-
-        
-        $tabsTitles.on( 'click', function() { 
-            activateTab( this.dataset.tab );
-
-        });
-
-        let $hashtag = window.location.hash.substring(1);
-        if ($hashtag) {
-            let $tab = $tabsTitles.filter('[data-hashtag="' + $hashtag + '"]');
-            if ($tab.length > 0) {
-                if (!$tab.hasClass('ae-active')) {
-                    defaultActiveTab = $tab.data('tab');
-                }
-                jQuery('html, body').animate({
-                    scrollTop: parseInt(jQuery($tab).offset().top) - 100
-                }, 1000);
-            } else {
-                if ( ! defaultActiveTab ) {
-                    defaultActiveTab = 1;
-                }
-            }
-        } else {
-            if ( ! defaultActiveTab ) {
-                defaultActiveTab = 1;
-            }
-        }
-		activateTab(defaultActiveTab);
-		
-		if (elementorFrontend.isEditMode()) {
-            const sections = $scope.find('.elementor-section');
-            $.each(sections, function (key, $section) {
-                Object(_dynamic_bg__WEBPACK_IMPORTED_MODULE_0__["default"])($($section), $);
-            });
-
-            const columns = $scope.find('.elementor-column');
-            $.each(columns, function (key, $column) {
-                Object(_dynamic_bg__WEBPACK_IMPORTED_MODULE_0__["default"])($($column), $);
-            });
-        }
-    };
-
-    $(window).on( 'elementor/frontend/init', function() {
-        elementorFrontend.hooks.addAction( 'frontend/element_ready/ae-acf-repeater.tabs',   ACFRepeaterTabsHandler );
-    });
-})(jQuery);
-
-/***/ }),
-/* 14 */
-/***/ (function(module, exports) {
-
-const FoldToUnfold = ($scope, $) => {
-
-    if($scope.find('.ae-acf-wrapper').hasClass('ae-acf-unfold-yes')) {
-        const acfcontent = $scope.find('.ae-acf-wrapper');
-        const acfcontentinner = $scope.find('.ae-acf-content-wrapper');
-        const acfcontentunfold = acfcontent.find('.ae-acf-unfold');
-        const acfcontentunfoldlink = acfcontentunfold.find('.ae-acf-unfold-link');
-        const acfcontentunfoldlinktext = acfcontentunfold.find('.ae-acf-unfold-button-text');
-        const acfcontentunfoldlinkicon = acfcontentunfold.find('.ae-acf-unfold-button-icon');
-        let totalHeight = 0;
-        totalHeight = acfcontentinner.outerHeight();
-        if(totalHeight){
-            totalHeight += acfcontentunfold.outerHeight();
-        }
-        if((acfcontentinner.outerHeight() <= acfcontentunfold.data('unfold-max-height')) && acfcontentunfold.data('auto-hide-unfold') == 'yes' ){
-            acfcontentunfold.css({ 'display': 'none'});
-        }else {
-            acfcontentunfoldlink.on('click', function () {
-                if (acfcontentunfold.hasClass('fold')) {
-                    acfcontent.css({
-                        'height': acfcontent.outerHeight(),
-                        'max-height': '100%'
-                    }).animate({'height': totalHeight}, {'duration': acfcontentunfold.data('animation-speed')});
-                    acfcontentunfold.toggleClass('fold');
-                    acfcontentunfoldlinktext.html(acfcontentunfold.data('fold-text'));
-                    acfcontentunfoldlinkicon.html('<i class="' + acfcontentunfold.data('fold-icon') + '"></i>');
-                } else {
-                    acfcontent.css({'max-height': totalHeight}).animate({'max-height': acfcontentunfold.data('unfold-max-height')}, {'duration': acfcontentunfold.data('animation-speed')});
-                    acfcontentunfold.toggleClass('fold');
-                    acfcontentunfoldlinktext.html(acfcontentunfold.data('unfold-text'))
-                    acfcontentunfoldlinkicon.html('<i class="' + acfcontentunfold.data('unfold-icon') + '"></i>');
-                }
-
-            });
-        }
-
-    }
-};
-
-(function($){
-
-    $(window).on( 'elementor/frontend/init', function() {
-        elementorFrontend.hooks.addAction( 'frontend/element_ready/ae-acf.wysiwyg', FoldToUnfold );
-        elementorFrontend.hooks.addAction( 'frontend/element_ready/ae-acf.text-area',   FoldToUnfold );
-    });
-
-})(jQuery);
-
-/***/ }),
-/* 15 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(0);
-
-
-(function($){
-    const AeTaxonomyBlocksAccordionHandler = ( $scope , $ ) => {
-        const wid = $scope.data('id');
-        const outer_wrapper = $scope.find('.ae-taxonomy-widget-wrapper');
-        const expand_button = $scope.find('.ae-accordion-toggle-button.expand');
-        const collapse_button = $scope.find('.ae-accordion-toggle-button.collapse');
-        const items = $scope.find(".ae-accordion-item");
-        const swiper_settings = outer_wrapper.data('swiper-settings');
-        let title_nav = '';
-        // if($(outer_wrapper).hasClass('ae-swiper-nav-align-title')){
-        //     const next_button = $scope.find('.ae-term-blocks-title .ae-swiper-button-next');
-        //     const prev_button = $scope.find('.ae-term-blocks-title .ae-swiper-button-prev');
-        //     next_button.on('click', function(e){
-        //         e.preventDefault();
-        //         const $this = $(this);
-        //         const curr_item = $this.closest('.ae-accordion-item');
-        //         const el = $(curr_item).find('.ae-swiper-container');
-        //     })
-        // }
-        
-        let acc_status = 'start';
-        let toggle = '';
-        
-        if ($scope.hasClass('ae-tb-layout-carousel')) {
-            $.each(items,function(i,item){
-                let tid = $(item).data('item-id');
-                new _base__WEBPACK_IMPORTED_MODULE_0__["SwiperBase"](swiper_settings, tid);
-            })
-            
-        }
-        if(outer_wrapper.hasClass('ae-toggle-yes')){
-            toggle = true;
-        }
-
-        if(elementorFrontend.isEditMode()){
-            
-            $scope.find('.elementor-section').each(function(){
-                elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
-            });
-
-            $scope.find('.elementor-column').each(function(){
-                elementorFrontend.elementsHandler.runReadyTrigger(jQuery(this));
-            });
-        }
-
-            
-    };
-
-    $(window).on( 'elementor/frontend/init', function() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/ae-taxonomy-blocks.term_post_loop', AeTaxonomyBlocksAccordionHandler);
-    });
-})(jQuery);
-
-/***/ }),
-/* 16 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(0);
-
-
-(function($){
-    const AeTaxonomyBlocks = ( $scope , $ ) => {
-        
-        if ($scope.find('.ae-taxonomy-widget-wrapper').hasClass('ae-carousel-yes')) {
-            
-            const wid = $scope.data('id');
-            const outer_wrapper = $scope.find('.ae-swiper-outer-wrapper');
-            const swiper_settings = outer_wrapper.data('swiper-settings');
-            new _base__WEBPACK_IMPORTED_MODULE_0__["SwiperBase"](swiper_settings, wid);
-        }
-            
-    };
-
-    $(window).on( 'elementor/frontend/init', function() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/ae-taxonomy-blocks.card', AeTaxonomyBlocks);
-        elementorFrontend.hooks.addAction('frontend/element_ready/ae-taxonomy-blocks.classic', AeTaxonomyBlocks);
-    });
-})(jQuery);
-
-/***/ }),
-/* 17 */
-/***/ (function(module, exports) {
+/***/ 822
+() {
 
 (function($){
 
@@ -2481,9 +1895,10 @@ __webpack_require__.r(__webpack_exports__);
     });
 })(jQuery);
 
-/***/ }),
-/* 18 */
-/***/ (function(module, exports) {
+/***/ },
+
+/***/ 410
+() {
 
 (function($){
 
@@ -2504,9 +1919,84 @@ __webpack_require__.r(__webpack_exports__);
 
 })(jQuery);
 
-/***/ }),
-/* 19 */
-/***/ (function(module, exports) {
+/***/ },
+
+/***/ 742
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   A: () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+const customOverlay =  ({ OverlayView = google.maps.OverlayView, ...args}) => {
+  class CustomOverlay extends OverlayView {
+    constructor() {
+      super();
+      this.position = args.position;
+      this.html = args.html;
+      this.markerIndex = args.markerIndex;
+      this.setMap(args.map);
+    }
+
+    createDiv() {
+      this.div = document.createElement("div");
+      this.div.classList.add('ae-map-infowindow-wrapper');
+      this.div.style.position = "absolute";
+      if (this.html) {
+        this.div.innerHTML = this.html;
+      }
+    }
+
+    appendDivToOverlay() {
+      const panes = this.getPanes();
+      panes.overlayImage.appendChild(this.div);
+    }
+
+    positionDiv() {
+      const point = this.getProjection().fromLatLngToDivPixel(this.position);
+      //let offset = 50;
+      if (point) {
+        //this.div.style.left = `${point.x - 12}px`;
+        //this.div.style.top = `${point.y - offset}px`;
+        this.div.style.left = `${point.x}px`;
+        this.div.style.top = `${point.y}px`;
+      }
+    }
+
+    draw() {
+      if (!this.div) {
+        this.createDiv();
+        this.appendDivToOverlay();
+      }
+      this.positionDiv();
+    }
+
+    remove() {
+      if (this.div) {
+        this.div.parentNode.removeChild(this.div);
+        this.div = null;
+      }
+    }
+
+    getPosition() {
+      return this.position;
+    }
+
+    getDraggable() {
+      return false;
+    }
+  }
+
+  return new CustomOverlay();
+};
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (customOverlay);
+
+
+/***/ },
+
+/***/ 591
+() {
 
 (function ($) {
     'use strict';
@@ -2764,130 +2254,288 @@ __webpack_require__.r(__webpack_exports__);
     $.fn.hoverdir.Constructor = Hoverdir;
 })(jQuery);
 
-/***/ }),
-/* 20 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
+/***/ },
+
+/***/ 207
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(0);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   A: () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(532);
 
 
-(function($){
-    const AeDynamicCalendar = ($scope, $) => {
-        const settings = $scope.data('settings');
-        const wid = $scope.data('id');
-        const wclass = '.elementor-element-' + wid;
-        const outer_wrapper = $scope.find('.ae-swiper-outer-wrapper');
-        const calendar_wrapper = $scope.find('.ae-dc-wrapper');
-        const calendar = $scope.find('.ae-dc-render');
-        let listing = $scope.find('.ae-dc-listing');
-        let post_date = calendar.find('.ae-dc-dates .ae-dc-post-date');
+const BgSliderHandler = ( $scope , $ ) => {
+    
+    let wid = $scope.data('id');
+    let ae_slider_id = $scope.data('ae_slider');
+    let slider_images;
+    let aepro_slides = [];
+    let aepro_slides_json = [];
+    let aepro_transition;
+    let aepro_animation;
+    let aepro_custom_overlay;
+    let aepro_overlay;
+    let aepro_cover;
+    let aepro_delay;
+    let aepro_timer;
+    let slider_wrapper;
+    if ($scope.children('.aepro-section-bs').children('.aepro-section-bs-inner').hasClass('edit-mode')) {
+        slider_wrapper = $scope.children('.aepro-section-bs').children('.aepro-section-bs-inner');
+        slider_images = slider_wrapper.data('aepro-bg-slider');
+        aepro_transition = slider_wrapper.data('aepro-bg-slider-transition');
+        aepro_animation = slider_wrapper.data('aepro-bg-slider-animation');
+        aepro_custom_overlay = slider_wrapper.data('aepro-bg-custom-overlay');
+        aepro_cover = slider_wrapper.data('aepro-bg-slider-cover');
+        aepro_delay = slider_wrapper.data('aepro-bs-slider-delay');
+        aepro_timer = slider_wrapper.data('aepro-bs-slider-timer');
 
-        const hidelist = (hideClass, listing, calendar) => {
-            if (!listing.hasClass('no-posts')) {
-                if (hideClass == 'hidden') {
-                    listing.css('z-index', '10');
-                    listing.css('opacity', '1');
-                    if ($scope.hasClass('ae-dc-listing-align-overlap')) {
-                        calendar.css('opacity', '0');
+        if(aepro_custom_overlay == 'yes'){
+            aepro_overlay = aepro.plugin_url + '/includes/assets/lib/vegas/overlays/' + slider_wrapper.data('aepro-bg-slider-overlay');
+        }else{
+            if(slider_wrapper.data('aepro-bg-slider-overlay')){
+                aepro_overlay = aepro.plugin_url + '/includes/assets/lib/vegas/overlays/' + slider_wrapper.data('aepro-bg-slider-overlay');
+            }else{
+                aepro_overlay = aepro.plugin_url + '/includes/assets/lib/vegas/overlays/' + slider_wrapper.data('aepro-bg-slider-overlay');
+            }
+        }
+
+        if(typeof slider_images != 'undefined'){
+            aepro_slides = slider_images.split(",");
+
+            jQuery.each(aepro_slides,function(key,value){
+                var slide = [];
+                slide.src = value;
+                aepro_slides_json.push(slide);
+            });
+
+            slider_wrapper.vegas({
+                slides: aepro_slides_json,
+                transition:aepro_transition,
+                animation: aepro_animation,
+                overlay: aepro_overlay,
+                cover: aepro_cover,
+                delay: aepro_delay,
+                timer: aepro_timer,
+                init: function(){
+                    if(aepro_custom_overlay == 'yes') {
+                        var ob_vegas_overlay = slider_wrapper.children('.vegas-overlay');
+                        ob_vegas_overlay.css('background-image', '');
                     }
-                    listing.removeClass('hidden');
-                } else {
-                    listing.css('opacity', '0');
-                    listing.css('z-index', '1');
-                    if ($scope.hasClass('ae-dc-listing-align-overlap')) {
-                        calendar.css('opacity', '1');
-                    }
-                    listing.addClass('hidden');
+                }
+            });
+
+        }
+    } else {
+        if (ae_slider_id) {
+            slider_wrapper = jQuery(".elementor-element-" + wid + "[data-ae_slider='" + ae_slider_id + "']").children('.aepro-section-bs').children('.aepro-section-bs-inner');
+            aepro_slides = slider_wrapper.data('aepro-bg-slider');
+            if (aepro_slides) {
+                slider_images = aepro_slides.slides;
+                aepro_transition = aepro_slides.transition;
+                aepro_animation = aepro_slides.animation;
+                aepro_overlay = aepro_slides.overlay;
+                aepro_custom_overlay = aepro_slides.overlay;
+                aepro_cover = aepro_slides.cover;
+                aepro_delay = aepro_slides.delay;
+                aepro_timer = aepro_slides.timer;
+                if (typeof slider_images != 'undefined') {
+            
+
+                    slider_wrapper.vegas({
+                        slides: slider_images,
+                        transition: aepro_transition,
+                        animation: aepro_animation,
+                        overlay: aepro_overlay,
+                        cover: aepro_cover,
+                        delay: aepro_delay,
+                        timer: aepro_timer,
+                        init: function () {
+                            if (aepro_custom_overlay == 'yes') {
+                                var ob_vegas_overlay = slider_wrapper.children('.vegas-overlay');
+                                ob_vegas_overlay.css('background-image', aepro_overlay);
+                            }
+                        }
+                    });
+
                 }
             }
         }
+    }
+};
 
-        if (elementorFrontend.isEditMode() || settings.listing_render == 'load') {
-            if ($scope.find('.ae-outer-wrapper').hasClass('ae-carousel-yes')) {
-                let carousel = listing.find('.dc-listing-item');
-                let carouselHtml = '';
-                $.each(carousel, function (i, val) {
-                    carouselHtml = carouselHtml + val.outerHTML;
-                });
-                $scope.find('.dc-listing-container .ae-swiper-wrapper').html(carouselHtml);
-                $scope.find('.dc-listing-container .ae-swiper-wrapper').find('.dc-listing-item').show();
-                const swiper_settings = outer_wrapper.data('swiper-settings');
-                
-                //Swiper object destroyed if found.
-                let mswiper = document.querySelector(wclass + ' .ae-swiper-container').swiper
-                if (mswiper !== undefined) mswiper.destroy(true, true);
-                
-                //Carousel Initialize
-                new _base__WEBPACK_IMPORTED_MODULE_0__["SwiperBase"](swiper_settings, wid);
-            }
+const DynamicBgHandler = function ($scope, $) {
+    var scope_id = $scope.data('id');
+    const dynamicBackground = $scope.find('.dynamic-background').data('dynamic_bg');
+    if ($scope.hasClass("elementor-element-edit-mode")) {
+        var data = {
+            post_id : aepro.queried_page.ID,
+            action: 'ae_repeater_data',
+            nonce: aepro.aep_nonce
         }
-
-        if (!elementorFrontend.isEditMode()) {
-            if (settings.listing_render == 'click') {
-                hidelist('', listing, calendar);
-            }
-        }
-
-        jQuery(document).on('click', wclass + ' .ae-dc-dates .ae-dc-post-date', function (e) {
-            const clostbtn = $scope.find('.ae-listing-close');
-            listing = $scope.find('.ae-dc-listing');
-            hidelist('hidden', listing, calendar);
-            e.preventDefault();
-            if ($scope.hasClass('ae-dc-listing-align-overlap')) {
-                listing.css('z-index', '100');
-                listing.show();
-                clostbtn.on('click', function () {
-                    hidelist('', listing, calendar);
-                    listing.css('z-index', '8');
-                });
-            }
-            if ($scope.find('.ae-outer-wrapper').hasClass('ae-carousel-yes')) {
-                let carousel = listing.find('.dc-listing-item.ae-dc-' + $(this).data('dc-date'));
-                let carouselHtml = '';
-                $.each(carousel, function (i, val) {
-                    carouselHtml = carouselHtml + val.outerHTML;
-                });
-                $scope.find('.dc-listing-container .ae-swiper-wrapper').html(carouselHtml);
-                $scope.find('.dc-listing-container .ae-swiper-wrapper').find('.dc-listing-item.ae-dc-' + $(this).data('dc-date')).show();
-                const swiper_settings = outer_wrapper.data('swiper-settings');
-                
-                //Swiper object destroyed if found.
-                let mswiper = document.querySelector(wclass + ' .ae-swiper-container').swiper
-                if (mswiper !== undefined) mswiper.destroy(true, true);
-                
-                //Carousel Initialize
-                new _base__WEBPACK_IMPORTED_MODULE_0__["SwiperBase"](swiper_settings, wid);
-            } else {
-                listing.find('.dc-listing-item').hide();
-                listing.find('.dc-listing-item.ae-dc-' + $(this).data('dc-date')).show();
-            }
-
-            if ($scope.hasClass('ae-dc-listing-align-overlap')) {
-                let container = document.querySelector(wclass + ' .ae-swiper-container');
-                let container_height = container.offsetHeight;
-                //calendar_wrapper.css('height', container_height + 'px');
-            }
+   
+        if (dynamicBackground) {
+            if (dynamicBackground.acf_field_type == 'repeater') {
+                //For Repeater Background Image
+                if (dynamicBackground.show_featured_bg == 'yes' && dynamicBackground.bg_source == 'custom_field') {
             
-        });
+                    let fieldName = dynamicBackground.cf_field_key;
+                    let imageSize = dynamicBackground.image_size;
+
+                    data['fieldType'] = 'image';
+                    data['image_size'] = imageSize;
+                    data['fieldName'] = fieldName;
+                    jQuery.ajax({
+                        url: aepro.ajaxurl,
+                        dataType: 'json',
+                        data: data,
+                        
+                        method: 'POST',
+                        success: function (res) {
+                            if (res.data) {
+                                if (res.data['field_type'] == 'image')
+                                    $scope.css('background-image', 'url(' + res.data['value'][0] + ')');
+                            }
+                            
+                        }
+                    });
+                }
+
+                //For Repeater Background Color
+                if (dynamicBackground.enable_bg_color == 'yes' && dynamicBackground.bg_color_source == 'custom_field') {
+                    let fieldName = dynamicBackground.cf_color_field_key;
+
+                    data['fieldType'] = 'color';
+                    data['fieldName'] = fieldName;
+                    jQuery.ajax({
+                        url: aepro.ajaxurl,
+                        dataType: 'json',
+                        data: data,
+                    
+                        method: 'POST',
+                        success: function (res) {
+                            if (res.data) {
+                                if (res.data['field_type'] == 'color')
+                                    $scope.css('background-color', res.data['value']);
+                            }
+                        }
+                    });
+                }
+            }
+
+            //For Flexible Background Color
+            if (dynamicBackground.acf_field_type == 'flexible_content') {
+                if (dynamicBackground.show_featured_bg == 'yes' && dynamicBackground.bg_source == 'custom_field') {
+                    if (dynamicBackground.bg_flexible_field == 'yes') {
+                        let flexibleField = dynamicBackground.cf_field_key;
+                        let fieldName = dynamicBackground.flex_sub_field;
+                        let imageSize = dynamicBackground.image_size;
+                        data['flexible_field'] = flexibleField;
+
+                        data['fieldType'] = 'image';
+                        data['image_size'] = imageSize;
+                        data['fieldName'] = fieldName;
+                        jQuery.ajax({
+                            url: aepro.ajaxurl,
+                            dataType: 'json',
+                            data: data,
+                        
+                            method: 'POST',
+                            success: function (res) {
+                                if (res.data) {
+                                    if (res.data['field_type'] == 'image')
+                                        $scope.css('background-image', 'url(' + res.data['value'][0] + ')');
+                                }
+                            
+                            }
+                        });
+                    }
+                }
+            
+                //For Flexible Background Color
+                if (dynamicBackground.enable_bg_color == 'yes' && dynamicBackground.bg_color_source == 'custom_field') {
+                    if (dynamicBackground.bg_color_flexible_field == 'yes') {
+                        let flexibleField = dynamicBackground.cf_color_field_key;
+                        let fieldName = dynamicBackground.flex_color_sub_field;
+                        data['flexible_field'] = flexibleField;
+
+                        data['fieldType'] = 'color';
+                        data['fieldName'] = fieldName;
+                        jQuery.ajax({
+                            url: aepro.ajaxurl,
+                            dataType: 'json',
+                            data: data,
+                        
+                            method: 'POST',
+                            success: function (res) {
+                                if (res.data) {
+                                    if (res.data['field_type'] == 'color')
+                                        $scope.css('background-color', res.data['value']);
+                                }
+                            
+                            }
+                        });
+                    }
+                }
+            }
+        }
         
-    };
+    }   
+     
+    
+
+    //Dynamic Background Image
+    if ( $scope.data( 'ae-bg' ) ){
+        $scope.css('background-image','url(' + $scope.data( 'ae-bg' ) + ')');
+    }
+
+    //Dynamic Background Color
+    if ($scope.data('ae-bg-color')) {
+        $scope.css('background-color', $scope.data( 'ae-bg-color' ));
+    }
+
+    // TODO:: Add BGSLIDER
+    BgSliderHandler( $scope , $);
+
+    if(elementorFrontend.isEditMode()){
+        return;
+    }
+
+    if($scope.parents('.ae-carousel-yes').length > 0){
+        return;
+    }
+
+    if($scope.parents('.facetwp-template ').length > 0 ) {
+        return;
+    }
+
+
+    if ( $scope.data( 'ae-url' ) && $scope.hasClass('ae-link-yes') ){
+        $scope.on('click', function (e) {
+            (0,_base__WEBPACK_IMPORTED_MODULE_0__/* .followAeUrl */ .Rz)($scope.data('ae-url'), $scope.hasClass('ae-new-window-yes'));
+        })
+    }
+};
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (DynamicBgHandler);
+
+( function( $ ) {
 
     $(window).on( 'elementor/frontend/init', function() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/ae-dynamic-calendar.skin_1', AeDynamicCalendar);
+        elementorFrontend.hooks.addAction('frontend/element_ready/global', DynamicBgHandler);
     });
 })(jQuery);
 
-/***/ }),
-/* 21 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
+/***/ },
+
+/***/ 924
+(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
 
 "use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _html_map_marker_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(2);
-/* harmony import */ var _custom_overlay_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3);
-/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(0);
+/* harmony import */ var _html_map_marker_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(533);
+/* harmony import */ var _custom_overlay_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(742);
+/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(532);
 
 
 
@@ -2910,7 +2558,7 @@ __webpack_require__.r(__webpack_exports__);
                 const wid = $scope.data('id');
                 const outer_wrapper = $scope.find('.ae-swiper-outer-wrapper');
                 const swiper_settings = outer_wrapper.data('swiper-settings');
-                new _base__WEBPACK_IMPORTED_MODULE_2__["SwiperBase"](swiper_settings, wid);
+                new _base__WEBPACK_IMPORTED_MODULE_2__/* .SwiperBase */ .YR(swiper_settings, wid);
             }
 
             //Map options
@@ -2964,7 +2612,7 @@ __webpack_require__.r(__webpack_exports__);
                     let icon = '<div class="ae-map-marker" id="temp"><img src="/wp-content/plugins/anywhere-elementor-pro/includes/assets/images/map-icon.png" /></div>';
                     animation = settings['markerAnimation'];
                     if (settings['marker_type'] === 'default') {
-                        var marker = Object(_html_map_marker_js__WEBPACK_IMPORTED_MODULE_0__["default"])({
+                        var marker = (0,_html_map_marker_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)({
                             position: latlng,
                             map: map,
                             html: icon,
@@ -2976,7 +2624,7 @@ __webpack_require__.r(__webpack_exports__);
                             icon = settings['marker']['icon'];
                         }
                         if (settings['marker']['icon'] && settings['marker']['type'] === 'image') {
-                            var marker = Object(_html_map_marker_js__WEBPACK_IMPORTED_MODULE_0__["default"])({
+                            var marker = (0,_html_map_marker_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)({
                                 position: latlng,
                                 map: map,
                                 html: icon,
@@ -2984,7 +2632,7 @@ __webpack_require__.r(__webpack_exports__);
                                 animation: animation,
                             });
                         } else if (settings['marker']['icon'] && (settings['marker']['type'] === 'icon' || settings['marker']['type'] === 'svg')) {
-                            var marker = Object(_html_map_marker_js__WEBPACK_IMPORTED_MODULE_0__["default"])({
+                            var marker = (0,_html_map_marker_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)({
                                 position: latlng,
                                 map: map,
                                 html: icon,
@@ -2995,7 +2643,7 @@ __webpack_require__.r(__webpack_exports__);
                             if ($marker.marker) {
                                 icon = $marker.marker;
                             }
-                             var marker = Object(_html_map_marker_js__WEBPACK_IMPORTED_MODULE_0__["default"])({
+                             var marker = (0,_html_map_marker_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)({
                                 position: latlng,
                                 map: map,
                                 html: icon,
@@ -3103,7 +2751,7 @@ __webpack_require__.r(__webpack_exports__);
                 const add_infowindow = ($marker_div, map) => {
                     const $marker = $marker_div.data('marker');
                     const latlng = new google.maps.LatLng($marker.lat, $marker.lng);
-                    const CustomOverlay = Object(_custom_overlay_js__WEBPACK_IMPORTED_MODULE_1__["default"])({
+                    const CustomOverlay = (0,_custom_overlay_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A)({
                                 position: latlng,
                                 map: map,
                                 html: '<div class="ae-map-infowindow" id="infowindow_id_' + $marker.marker_index + '"><div class="infowindow">' + $marker_div.html() + '</div><button class="ae-infowindow-close-btn" title="Close" type="button" class="gm-ui-hover-effect"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M19%206.41L17.59%205%2012%2010.59%206.41%205%205%206.41%2010.59%2012%205%2017.59%206.41%2019%2012%2013.41%2017.59%2019%2019%2017.59%2013.41%2012z%22/%3E%3Cpath%20d%3D%22M0%200h24v24H0z%22%20fill%3D%22none%22/%3E%3C/svg%3E" alt=""></button></div>',
@@ -3274,13 +2922,112 @@ __webpack_require__.r(__webpack_exports__);
 })(jQuery);
 
 
-/***/ }),
-/* 22 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
+/***/ },
+
+/***/ 533
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(0);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   A: () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+const createHTMLMapMarker = ({ OverlayView = google.maps.OverlayView, ...args}) => {
+  class HTMLMapMarker extends OverlayView {
+    constructor() {
+      super();
+      this.position = args.position;
+      this.html = args.html;
+      this.markerIndex = args.markerIndex;
+      this.animation = args.animation;
+      this.setMap(args.map);
+    }
+
+    createDiv() {
+      this.div = document.createElement("div");
+      this.div.classList.add('ae-map-marker-icon-wrapper');
+      this.div.style.position = "absolute";
+      if (this.html) {
+        this.div.innerHTML = this.html;
+      }
+      google.maps.event.addDomListener(this.div, "click", event => {
+        google.maps.event.trigger(this, "click");
+      });
+    }
+
+    appendDivToOverlay() {
+      const panes = this.getPanes();
+      panes.overlayImage.appendChild(this.div);
+    }
+
+    getPopup() {
+      return document.querySelector('#infowindow-' + this.markerIndex);
+    }
+
+    positionDiv() {
+      const point = this.getProjection().fromLatLngToDivPixel(this.position);
+      //let offset = 50;
+      if (point) {
+        //this.div.style.left = `${point.x - 12}px`;
+        //this.div.style.top = `${point.y - offset}px`;
+        this.div.style.left = `${point.x}px`;
+        this.div.style.top = `${point.y}px`;
+      }
+    }
+
+    draw() {
+      if (!this.div) {
+        this.createDiv();
+        this.appendDivToOverlay();
+        this.addAnimation();
+      }
+      this.positionDiv();
+    }
+
+    addAnimation() {
+      this.div.classList.add(this.animation);
+    }
+
+    removeAnimation() {
+      this.div.classList.remove(this.animation);
+    }
+
+    toggleAnimation() {
+      this.div.classList.toggle(this.animation);
+    }
+
+    remove() {
+      if (this.div) {
+        this.div.parentNode.removeChild(this.div);
+        this.div = null;
+      }
+    }
+
+    getPosition() {
+      return this.position;
+    }
+
+    getDraggable() {
+      return false;
+	}
+	  
+	getVisible() {
+   		return true;
+  	}
+  }
+
+  return new HTMLMapMarker();
+};
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (createHTMLMapMarker);
+
+
+/***/ },
+
+/***/ 443
+(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(532);
 
 
 ( function( $ ) {
@@ -3292,7 +3039,7 @@ __webpack_require__.r(__webpack_exports__);
             const wid = $scope.data('id');
             const swiper_settings = outer_wrapper.data('swiper-settings');
 
-            new _base__WEBPACK_IMPORTED_MODULE_0__["SwiperBase"](swiper_settings, wid);
+            new _base__WEBPACK_IMPORTED_MODULE_0__/* .SwiperBase */ .YR(swiper_settings, wid);
         }
 
         if($scope.hasClass('ae-pods-gallery-grid')) {
@@ -3331,9 +3078,10 @@ __webpack_require__.r(__webpack_exports__);
 
 })( jQuery );
 
-/***/ }),
-/* 23 */
-/***/ (function(module, exports) {
+/***/ },
+
+/***/ 578
+() {
 
 (function($){
 
@@ -3356,14 +3104,14 @@ __webpack_require__.r(__webpack_exports__);
 
 })(jQuery);
 
-/***/ }),
-/* 24 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
+/***/ },
+
+/***/ 566
+(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
 
 "use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(0);
-/* harmony import */ var _dynamic_bg__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1);
+/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(532);
+/* harmony import */ var _dynamic_bg__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(207);
 
 
 
@@ -3378,7 +3126,7 @@ __webpack_require__.r(__webpack_exports__);
             const wid = $scope.data('id');
             const outer_wrapper = $scope.find('.ae-swiper-outer-wrapper');
             const swiper_settings = outer_wrapper.data('swiper-settings');
-            new _base__WEBPACK_IMPORTED_MODULE_0__["SwiperBase"]( swiper_settings, wid, $scope );
+            new _base__WEBPACK_IMPORTED_MODULE_0__/* .SwiperBase */ .YR( swiper_settings, wid, $scope );
         }
 
         if(elementorFrontend.isEditMode()){
@@ -3406,9 +3154,10 @@ __webpack_require__.r(__webpack_exports__);
 
 })(jQuery);
 
-/***/ }),
-/* 25 */
-/***/ (function(module, exports) {
+/***/ },
+
+/***/ 94
+() {
 
 (function($){
 
@@ -3528,9 +3277,10 @@ __webpack_require__.r(__webpack_exports__);
 
 })(jQuery);
 
-/***/ }),
-/* 26 */
-/***/ (function(module, exports) {
+/***/ },
+
+/***/ 86
+() {
 
 (function ($) {
     
@@ -3825,11 +3575,7 @@ __webpack_require__.r(__webpack_exports__);
 
                     if (wrapper.find('.ae-link-yes').data('ae-url')) {
                         wrapper.find('.ae-link-yes').on('click', function (e) {
-                            if (jQuery(this).data('ae-url') && jQuery(this).hasClass('ae-new-window-yes')) {
-                                window.open(jQuery(this).data('ae-url'));
-                            } else {
-                                location.href = jQuery(this).data('ae-url');
-                            }
+                            window.aep.followAeUrl(jQuery(this).data('ae-url'), jQuery(this).hasClass('ae-new-window-yes'));
                         });
                     }
 
@@ -3910,11 +3656,7 @@ __webpack_require__.r(__webpack_exports__);
 
                 if (wrapper.find('.ae-link-yes').data('ae-url')) {
                     wrapper.find('.ae-link-yes').on('click', function (e) {
-                        if (jQuery(this).data('ae-url') && jQuery(this).hasClass('ae-new-window-yes')) {
-                            window.open(jQuery(this).data('ae-url'));
-                        } else {
-                            location.href = jQuery(this).data('ae-url');
-                        }
+                        window.aep.followAeUrl(jQuery(this).data('ae-url'), jQuery(this).hasClass('ae-new-window-yes'));
                     });
                 }
 
@@ -4045,9 +3787,10 @@ __webpack_require__.r(__webpack_exports__);
 
 })(jQuery);
 
-/***/ }),
-/* 27 */
-/***/ (function(module, exports) {
+/***/ },
+
+/***/ 402
+() {
 
 (function($){
 
@@ -4107,14 +3850,14 @@ __webpack_require__.r(__webpack_exports__);
     });
 })(jQuery);
 
-/***/ }),
-/* 28 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
+/***/ },
+
+/***/ 241
+(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
 
 "use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(0);
-/* harmony import */ var _dynamic_bg__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1);
+/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(532);
+/* harmony import */ var _dynamic_bg__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(207);
 
 
 
@@ -4291,7 +4034,7 @@ __webpack_require__.r(__webpack_exports__);
             const wid = $scope.data('id');
             const outer_wrapper = $scope.find('.ae-swiper-outer-wrapper');
             const swiper_settings = outer_wrapper.data('swiper-settings');
-            new _base__WEBPACK_IMPORTED_MODULE_0__["SwiperBase"]( swiper_settings, wid );
+            new _base__WEBPACK_IMPORTED_MODULE_0__/* .SwiperBase */ .YR( swiper_settings, wid );
         }
 
         if(elementorFrontend.isEditMode()){
@@ -4318,9 +4061,10 @@ __webpack_require__.r(__webpack_exports__);
 
 })(jQuery);
 
-/***/ }),
-/* 29 */
-/***/ (function(module, exports) {
+/***/ },
+
+/***/ 382
+() {
 
 (function($){
 
@@ -4361,9 +4105,10 @@ __webpack_require__.r(__webpack_exports__);
 
 })(jQuery);
 
-/***/ }),
-/* 30 */
-/***/ (function(module, exports) {
+/***/ },
+
+/***/ 726
+() {
 
 (function($){
 
@@ -4391,9 +4136,10 @@ __webpack_require__.r(__webpack_exports__);
 
 })(jQuery);
 
-/***/ }),
-/* 31 */
-/***/ (function(module, exports) {
+/***/ },
+
+/***/ 766
+() {
 
 (function ($) {
     
@@ -4429,8 +4175,9 @@ __webpack_require__.r(__webpack_exports__);
                                 el.querySelector('.ae-trigger-icon i').classList.addMany(trigger_data.selected_icon_secondary.value);
                             }
                             if ('undefined' !== typeof trigger_data.secondary_text) {
-                                el.setAttribute('title', trigger_data.secondary_text);
+                                // Labels are kses'd HTML from PHP; the title gets their plain text.
                                 el.querySelector('.ae-trigger-text').innerHTML = trigger_data.secondary_text;
+                                el.setAttribute('title', el.querySelector('.ae-trigger-text').textContent);
                             }
                         } else if (trigger_data.trigger_action == 'play_pause') {
                             el.classList.add('active');
@@ -4483,8 +4230,8 @@ __webpack_require__.r(__webpack_exports__);
                                     $this.find('.ae-trigger-icon i').addClass(trigger_data.selected_icon.value);
                                 }
                                 if ('undefined' !== typeof trigger_data.text) {
-                                    $this.attr('title', trigger_data.text);
                                     $this.find('.ae-trigger-text').html(trigger_data.text);
+                                    $this.attr('title', $this.find('.ae-trigger-text').text());
                                 }
                             } else {
                                 $mswiper.autoplay.start();
@@ -4494,8 +4241,8 @@ __webpack_require__.r(__webpack_exports__);
                                     $this.find('.ae-trigger-icon i').addClass(trigger_data.selected_icon_secondary.value);
                                 }
                                 if ('undefined' !== typeof trigger_data.secondary_text) {
-                                    $this.attr('title', trigger_data.secondary_text);
                                     $this.find('.ae-trigger-text').html(trigger_data.secondary_text);
+                                    $this.attr('title', $this.find('.ae-trigger-text').text());
                                 }
                             }
                             break;
@@ -4535,8 +4282,8 @@ __webpack_require__.r(__webpack_exports__);
                         item.querySelector('.ae-trigger-icon i').classList.addMany(trigger_data.selected_icon_secondary.value);
                     }
                     if ('undefined' !== typeof trigger_data.secondary_text) {
-                        item.setAttribute('title', trigger_data.secondary_text);
                         item.querySelector('.ae-trigger-text').innerHTML = trigger_data.secondary_text;
+                        item.setAttribute('title', item.querySelector('.ae-trigger-text').textContent);
                     }
                 }
             });
@@ -4566,8 +4313,8 @@ __webpack_require__.r(__webpack_exports__);
                                     $this.find('.ae-trigger-icon i').addClass(trigger_data.selected_icon.value);
                                 }
                                 if ('undefined' !== typeof trigger_data.text) {
-                                    $this.attr('title', trigger_data.text);
                                     $this.find('.ae-trigger-text').html(trigger_data.text);
+                                    $this.attr('title', $this.find('.ae-trigger-text').text());
                                 }
                             } else {
                                 title.each(function (index, element) {
@@ -4582,8 +4329,8 @@ __webpack_require__.r(__webpack_exports__);
                                     $this.find('.ae-trigger-icon i').addClass(trigger_data.selected_icon_secondary.value);
                                 }
                                 if ('undefined' !== typeof trigger_data.secondary_text) {
-                                    $this.attr('title', trigger_data.secondary_text);
                                     $this.find('.ae-trigger-text').html(trigger_data.secondary_text);
+                                    $this.attr('title', $this.find('.ae-trigger-text').text());
                                 }
                             }
                             break;
@@ -4670,9 +4417,10 @@ __webpack_require__.r(__webpack_exports__);
 })( jQuery );
 
 
-/***/ }),
-/* 32 */
-/***/ (function(module, exports) {
+/***/ },
+
+/***/ 504
+() {
 
 (function($){
 
@@ -4691,13 +4439,13 @@ __webpack_require__.r(__webpack_exports__);
 
 })(jQuery);
 
-/***/ }),
-/* 33 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
+/***/ },
+
+/***/ 484
+(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
 
 "use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(0);
+/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(532);
 
 
 ( function( $ ) {
@@ -4707,7 +4455,7 @@ __webpack_require__.r(__webpack_exports__);
         const wid = $scope.data('id');
         const swiper_settings = outer_wrapper.data('swiper-settings');
 
-        new _base__WEBPACK_IMPORTED_MODULE_0__["SwiperBase"]( swiper_settings, wid);
+        new _base__WEBPACK_IMPORTED_MODULE_0__/* .SwiperBase */ .YR( swiper_settings, wid);
     };
 
     $(window).on( 'elementor/frontend/init', function() {
@@ -4717,13 +4465,13 @@ __webpack_require__.r(__webpack_exports__);
 })( jQuery );
 
 
-/***/ }),
-/* 34 */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
+/***/ },
+
+/***/ 608
+(__unused_webpack_module, __unused_webpack___webpack_exports__, __webpack_require__) {
 
 "use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(0);
+/* harmony import */ var _base__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(532);
 
 (function($){
 
@@ -4740,7 +4488,7 @@ var WooProductImgeGallery = function ( $scope, $ ) {
     if(outer_wrapper.length){
         const wid = $scope.data('id');
         const swiper_settings = outer_wrapper.data('swiper-settings');
-        new _base__WEBPACK_IMPORTED_MODULE_0__["SwiperBase"]( swiper_settings, wid, $scope);
+        new _base__WEBPACK_IMPORTED_MODULE_0__/* .SwiperBase */ .YR( swiper_settings, wid, $scope);
     }
 
 };
@@ -4750,9 +4498,10 @@ var WooProductImgeGallery = function ( $scope, $ ) {
 
 })(jQuery);
 
-/***/ }),
-/* 35 */
-/***/ (function(module, exports) {
+/***/ },
+
+/***/ 599
+() {
 
 (function($){
     const WooProductsGrid = ( $scope , $ ) => {
@@ -4784,9 +4533,10 @@ var WooProductImgeGallery = function ( $scope, $ ) {
 
 })(jQuery);
 
-/***/ }),
-/* 36 */
-/***/ (function(module, exports) {
+/***/ },
+
+/***/ 751
+() {
 
 (function($){
 
@@ -4811,9 +4561,10 @@ var WooProductImgeGallery = function ( $scope, $ ) {
 
 })
 
-/***/ }),
-/* 37 */
-/***/ (function(module, exports) {
+/***/ },
+
+/***/ 6
+() {
 
 (function($){
 
@@ -4860,5 +4611,108 @@ var WooProductImgeGallery = function ( $scope, $ ) {
 
 })(jQuery);
 
-/***/ })
-/******/ ]);
+/***/ }
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	const __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		const module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	(() => {
+/******/ 		// define getter/value functions for harmony exports
+/******/ 		__webpack_require__.d = (exports, definition) => {
+/******/ 			if(Array.isArray(definition)) {
+/******/ 				var i = 0;
+/******/ 				while(i < definition.length) {
+/******/ 					var key = definition[i++];
+/******/ 					var binding = definition[i++];
+/******/ 					if(!__webpack_require__.o(exports, key)) {
+/******/ 						if(binding === 0) {
+/******/ 							Object.defineProperty(exports, key, { enumerable: true, value: definition[i++] });
+/******/ 						} else {
+/******/ 							Object.defineProperty(exports, key, { enumerable: true, get: binding });
+/******/ 						}
+/******/ 					} else if(binding === 0) { i++; }
+/******/ 				}
+/******/ 			} else {
+/******/ 				for(var key in definition) {
+/******/ 					if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 						Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 					}
+/******/ 				}
+/******/ 			}
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	(() => {
+/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ 	})();
+/******/ 	
+/************************************************************************/
+/******/ 	
+/******/ 	// startup
+/******/ 	// Load entry module and return exports
+/******/ 	// This entry module is referenced by other modules so it can't be inlined
+/******/ 	__webpack_require__(532);
+/******/ 	__webpack_require__(965);
+/******/ 	__webpack_require__(23);
+/******/ 	__webpack_require__(818);
+/******/ 	__webpack_require__(652);
+/******/ 	__webpack_require__(955);
+/******/ 	__webpack_require__(852);
+/******/ 	__webpack_require__(150);
+/******/ 	__webpack_require__(453);
+/******/ 	__webpack_require__(567);
+/******/ 	__webpack_require__(245);
+/******/ 	__webpack_require__(448);
+/******/ 	__webpack_require__(127);
+/******/ 	__webpack_require__(822);
+/******/ 	__webpack_require__(410);
+/******/ 	__webpack_require__(742);
+/******/ 	__webpack_require__(591);
+/******/ 	__webpack_require__(207);
+/******/ 	__webpack_require__(924);
+/******/ 	__webpack_require__(533);
+/******/ 	__webpack_require__(443);
+/******/ 	__webpack_require__(578);
+/******/ 	__webpack_require__(566);
+/******/ 	__webpack_require__(94);
+/******/ 	__webpack_require__(86);
+/******/ 	__webpack_require__(402);
+/******/ 	__webpack_require__(241);
+/******/ 	__webpack_require__(382);
+/******/ 	__webpack_require__(726);
+/******/ 	__webpack_require__(766);
+/******/ 	__webpack_require__(504);
+/******/ 	__webpack_require__(484);
+/******/ 	__webpack_require__(608);
+/******/ 	__webpack_require__(599);
+/******/ 	__webpack_require__(751);
+/******/ 	let __webpack_exports__ = __webpack_require__(6);
+/******/ 	
+/******/ })()
+;

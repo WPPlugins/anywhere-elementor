@@ -1,5 +1,25 @@
 var isEditMode = false;
 var breakpoints = aepro.breakpoints;
+// Follows a Dynamic Link only when it is an http(s), mailto, tel or relative URL.
+var aeFollowUrl = (url, newWindow) => {
+    if (!url) {
+        return;
+    }
+    let parsed;
+    try {
+        parsed = new URL(String(url), window.location.href);
+    } catch (e) {
+        return;
+    }
+    if (['http:', 'https:', 'mailto:', 'tel:'].indexOf(parsed.protocol) === -1) {
+        return;
+    }
+    if (newWindow) {
+        window.open(parsed.href);
+    } else {
+        window.location.href = parsed.href;
+    }
+};
 ( function( $ ) {
 
     var WooProductsCarousel = function ( $scope , $ ) {
@@ -108,11 +128,7 @@ var breakpoints = aepro.breakpoints;
 
         if ( $scope.data( 'ae-url' ) && $scope.hasClass('ae-link-yes') ){
             $scope.on('click', function (e) {
-                if ( $scope.data( 'ae-url' ) && $scope.hasClass('ae-new-window-yes') ) {
-                    window.open($scope.data('ae-url'));
-                }else{
-                    location.href = $scope.data('ae-url');
-                }
+                aeFollowUrl($scope.data('ae-url'), $scope.hasClass('ae-new-window-yes'));
             })
         }
     };

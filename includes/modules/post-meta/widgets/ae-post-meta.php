@@ -1039,7 +1039,7 @@ class AePostMeta extends Widget_Base {
 					$item_data = $this->$func_name( $post_data, $settings, $attribute_string = '' );
 					if ( $i < count( $render_order ) && $settings['layout_mode'] === 'horizontal' && $settings['item_separator'] !== '' && $item_data ) {
 						?>
-						<div class="item-separator"><?php echo $settings['item_separator']; ?></div>
+						<div class="item-separator"><?php echo wp_kses_post( $settings['item_separator'] ); ?></div>
 						<?php
 					}
 				}
@@ -1637,9 +1637,9 @@ class AePostMeta extends Widget_Base {
 			$cat_link  = get_category_link( $c );
 			$cat_class = 'ae-category-' . $cat->slug;
 			if ( $settings['disable_category_link'] === 'yes' ) {
-				$cats[] = '<span class="' . $cat_class . '">' . $cat->name . '</span>';
+				$cats[] = '<span class="' . esc_attr( $cat_class ) . '">' . esc_html( $cat->name ) . '</span>';
 			} else {
-				$cats[] = '<a href="' . $cat_link . '" rel="category"  class="' . $cat_class . '">' . $cat->name . '</a>';
+				$cats[] = '<a href="' . esc_url( $cat_link ) . '" rel="category"  class="' . esc_attr( $cat_class ) . '">' . esc_html( $cat->name ) . '</a>';
 			}
 		}
 		?>
@@ -1651,11 +1651,11 @@ class AePostMeta extends Widget_Base {
 			<?php } ?>
 
 			<span <?php echo $this->get_render_attribute_string( 'post-category-label-class' ); ?>>
-			<?php echo $settings['cat_label']; ?>
+			<?php echo wp_kses_post( $settings['cat_label'] ); ?>
 			</span>
 			<span <?php echo $this->get_render_attribute_string( 'post-category-class' ); ?>>
 				<?php
-				$post_categories = implode( $settings['cat_separator'], $cats );
+				$post_categories = implode( wp_kses_post( $settings['cat_separator'] ), $cats );
 				echo $post_categories;
 				?>
 			</span>
@@ -1690,9 +1690,9 @@ class AePostMeta extends Widget_Base {
 			$tag_link  = get_tag_link( $tag->term_id );
 			$tag_class = 'ae-tag-' . $tag->slug;
 			if ( $settings['disable_tag_link'] === 'yes' ) {
-				$tags[] = '<span class="' . $tag_class . '">' . $tag->name . '</span>';
+				$tags[] = '<span class="' . esc_attr( $tag_class ) . '">' . esc_html( $tag->name ) . '</span>';
 			} else {
-				$tags[] = '<a href="' . $tag_link . '" rel="tag" class="' . $tag_class . '">' . $tag->name . '</a>';
+				$tags[] = '<a href="' . esc_url( $tag_link ) . '" rel="tag" class="' . esc_attr( $tag_class ) . '">' . esc_html( $tag->name ) . '</a>';
 			}
 		}
 		?>
@@ -1704,11 +1704,11 @@ class AePostMeta extends Widget_Base {
 				</span>
 			<?php } ?>
 			<span <?php echo $this->get_render_attribute_string( 'post-tags-label-class' ); ?>>
-				<?php echo $settings['tag_label']; ?>
+				<?php echo wp_kses_post( $settings['tag_label'] ); ?>
 			</span>
 			<span <?php echo $this->get_render_attribute_string( 'post-tags-class' ); ?>>
 				<?php
-				$post_tags = implode( $settings['tag_separator'], $tags );
+				$post_tags = implode( wp_kses_post( $settings['tag_separator'] ), $tags );
 				echo $post_tags;
 				?>
 			</span>
@@ -1750,15 +1750,15 @@ class AePostMeta extends Widget_Base {
 				</span>
 			<?php } ?>
 			<span <?php echo $this->get_render_attribute_string( 'post-date-label-class' ); ?>>
-				<?php echo $settings['date_label']; ?>
+				<?php echo wp_kses_post( $settings['date_label'] ); ?>
 			</span>
 			<span <?php echo $this->get_render_attribute_string( 'post-date-class' ); ?>>
 			<?php
 			if ( $settings['disable_date_link'] === 'yes' ) {
-				echo '<span class="' . $post_date_class . '">' . $post_date . '</span>';
+				echo '<span class="' . esc_attr( $post_date_class ) . '">' . esc_html( $post_date ) . '</span>';
 			} else {
 				?>
-				<a href="#" <?php echo $this->get_render_attribute_string( 'post-date-class' ); ?>><?php echo $post_date; ?></a>
+				<a href="#" <?php echo $this->get_render_attribute_string( 'post-date-class' ); ?>><?php echo esc_html( $post_date ); ?></a>
 			<?php } ?>
 			</span>
 		</div>
@@ -1792,14 +1792,14 @@ class AePostMeta extends Widget_Base {
 				</span>
 			<?php } ?>
 			<span <?php echo $this->get_render_attribute_string( 'post-author-label-class' ); ?>>
-				<?php echo $settings['author_label']; ?>
+				<?php echo wp_kses_post( $settings['author_label'] ); ?>
 			</span>
 			<span <?php echo $this->get_render_attribute_string( 'post-author-class-span' ); ?>>
 			<?php if ( $settings['disable_author_link'] === 'yes' ) { ?>
-				<?php echo '<span>' . $post_author_name . '</span>'; ?>
+				<?php echo '<span>' . esc_html( $post_author_name ) . '</span>'; ?>
 			<?php } else { ?>
-				<a href="<?php echo $author_link; ?>" <?php echo $this->get_render_attribute_string( 'post-author-class' ); ?>>
-				<?php echo $post_author_name; ?>
+				<a href="<?php echo esc_url( $author_link ); ?>" <?php echo $this->get_render_attribute_string( 'post-author-class' ); ?>>
+				<?php echo esc_html( $post_author_name ); ?>
 				</a>
 			<?php } ?>
 			</span>
@@ -1826,10 +1826,10 @@ class AePostMeta extends Widget_Base {
 				</span>
 			<?php } ?>
 			<span <?php echo $this->get_render_attribute_string( 'post-comment-label-class' ); ?>>
-				<?php echo $settings['comment_label']; ?>
+				<?php echo wp_kses_post( $settings['comment_label'] ); ?>
 			</span>
 			<span <?php echo $this->get_render_attribute_string( 'post-comment-class' ); ?>>
-				<?php comments_popup_link( $settings['no_comment_label'], $settings['one_comment_label'], $settings['more_comment_label'] ); ?>
+				<?php comments_popup_link( esc_html( $settings['no_comment_label'] ), esc_html( $settings['one_comment_label'] ), esc_html( $settings['more_comment_label'] ) ); ?>
 			</span>
 		</div>
 		<?php

@@ -421,7 +421,8 @@ jQuery(document).on('click','.elementor-widget-ae-post-blocks-adv .ae-pagination
         'curr_url': aepro.current_url,
         'queried_page': aepro.queried_page,
         action: 'ae_post_adv_data',
-        fetch_mode: 'paged'
+        fetch_mode: 'paged',
+        nonce: aepro.aep_nonce
     }
 
     jQuery.ajax({
@@ -589,84 +590,6 @@ jQuery(document).on('click','.elementor-widget-ae-post-blocks-adv .ae-pagination
 
     return false;
 });
-
-jQuery(document).on('click', '.elementor-widget-ae-dynamic-calendar #ae-dynamic-calendar .ae-dc-prev', ae_dynamic_calendar_prev_month);
-jQuery(document).on('click', '.elementor-widget-ae-dynamic-calendar #ae-dynamic-calendar .ae-dc-next', ae_dynamic_calendar_next_month);
-
-function ae_dynamic_calendar_prev_month(e) {
-    e.preventDefault();
-    var widget_wrapper = jQuery(this).closest('.elementor-widget-ae-dynamic-calendar');
-    var wrapper = jQuery(widget_wrapper).find('.ae-outer-wrapper');
-    var month = jQuery(this).data('prev-month');
-    var year = jQuery(this).data('prev-year');
-    load_calendar(month, year, wrapper, widget_wrapper);
-}
-
-function ae_dynamic_calendar_next_month(e) {
-    e.preventDefault();
-    var widget_wrapper = jQuery(this).closest('.elementor-widget-ae-dynamic-calendar');
-    var wrapper = jQuery(widget_wrapper).find('.ae-outer-wrapper');
-    var month = jQuery(this).data('next-month');
-    var year = jQuery(this).data('next-year');
-    load_calendar(month, year, wrapper, widget_wrapper);
-}
-
-function load_calendar(month, year, wrapper, widget_wrapper) {
-    const settings = widget_wrapper.data('settings');
-    var wid = wrapper.data('wid');
-    var pid = wrapper.data('pid');
-    var wclass = '.elementor-element-' + wid;
-    var ae_post_overlay = wrapper.find('.ae-post-overlay');
-    ae_post_overlay.show();
-    var data = {
-        'pid' : pid,
-        'wid' : wid,
-        'month': month,
-        'year': year,
-        'queried_page': aepro.queried_page,
-        action: 'ae_dynamic_calendar_data',
-        nonce: aepro.aep_nonce
-    }
-
-    jQuery.ajax({
-        url: aepro.ajaxurl,
-        dataType: 'json',
-        data: data,
-        method: 'POST',
-        success: function (res) {
-            wrapper.html(res.data);
-            ae_post_overlay.hide();
-
-            var calendar = wrapper.find('.ae-dc-render');
-            var listing = wrapper.find('.ae-dc-listing');
-
-            //Hide all posts
-            if (!listing.hasClass('no-posts')) {
-                if (settings.listing_render == 'click') {
-                    hidelist('', listing, calendar, widget_wrapper);
-                }
-            }
-        }
-    });
-}
-
-const hidelist = (hideClass, listing, calendar, widget_wrapper) => {
-    if (hideClass == 'hidden') {
-        listing.css('z-index', '10');
-        listing.css('opacity', '1');
-        if (widget_wrapper.hasClass('ae-dc-listing-align-overlap')) {
-            calendar.css('opacity', '0');
-        }
-        listing.removeClass('hidden');
-    } else {
-        listing.css('opacity', '0');
-        listing.css('z-index', '1');
-        if (widget_wrapper.hasClass('ae-dc-listing-align-overlap')) {
-            calendar.css('opacity', '1');
-        }
-        listing.addClass('hidden');
-    }
-}
 
 function ae_element_reinitialize(wrapper) {
     /* Initialise ACF Gallery on Ajax */

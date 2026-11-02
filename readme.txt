@@ -2,9 +2,9 @@
 Contributors: wpvibes, webtechstreet, tejwanihemant
 Tags: elementor, elementor-addon, page-builder, elementor-widget, elementor-template
 Requires at least: 5.0
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -84,7 +84,6 @@ ACF support is one of the core strengths of Dynific Addons Pro. If you build wit
 * Post Blocks: query and display posts in a grid or list layout
 * Post Blocks Advanced: post listing with accordion, tabs, and grid layout options
 * Portfolio: filterable portfolio grid with sorting
-* Dynamic Calendar: display posts or events in a calendar view
 * Breadcrumb: dynamic breadcrumb trail with Yoast SEO and Rank Math support
 * Search Form: Elementor-styled search input
 * Taxonomy: display taxonomy terms with full style control
@@ -188,6 +187,13 @@ Yes. The plugin includes built-in WPML and Polylang compatibility for multilingu
 4. The Elementor editor showing the free widgets in the AE Template Elements panel.
 
 == Changelog ==
+
+= 1.3.1 =
+New: Compatibility with Elementor v4.0 Atomic Editor
+Fix: Security Issues.
+Fix: WordPress 7.1 compatibility
+Fix: Elementor 4.3.5 compatibility
+Few minor bug fixes & improvements
 
 = 1.3 =
 * Added support for creating Single Post Templates

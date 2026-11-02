@@ -325,7 +325,7 @@ class AePostImage extends Widget_Base {
 			<div <?php echo $this->get_render_attribute_string( 'post-image-class' ); ?>>
 				<div <?php echo $this->get_render_attribute_string( 'thumb_wrapper' ); ?>>
 					<?php if ( ! isset( $settings['links_to'] ) || $settings['links_to'] !== '' ) { ?>
-					<a <?php echo $this->get_render_attribute_string( 'link' ); ?> title="<?php echo $post_title; ?>">
+					<a <?php echo $this->get_render_attribute_string( 'link' ); ?> title="<?php echo esc_attr( $post_title ); ?>">
 						<?php
 					}
 					if ( $settings['enable_image_ratio'] ) {

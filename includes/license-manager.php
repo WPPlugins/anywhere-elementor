@@ -123,8 +123,7 @@ class License {
 									<form class="aep-tab-content" id="aep-config">
 										<div class="aep-config-field">
 											<label class="aep-config-field__title" for="ae_pro_gmap_api"><?php esc_html_e( 'Google Map Api Key', 'ae-pro' ); ?></label>
-											<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-											<input type="text" name="ae_pro_gmap_api" id="ae_pro_gmap_api" class="regular-text" value="<?php echo $map_key; ?>">
+											<input type="text" name="ae_pro_gmap_api" id="ae_pro_gmap_api" class="regular-text" value="<?php echo esc_attr( $map_key ); ?>">
 											<p class="aep-config-description">
 												<a href="https://qikly.ink/google-map-api" target="_blank" rel="noopener">
 													<?php echo esc_attr__( 'Click Here', 'ae-pro' ); ?>
@@ -245,10 +244,15 @@ class License {
 				return;
 			}
 
-			update_option( 'ae_pro_gmap_api', trim( $_POST['ae_pro_gmap_api'] ) );
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( [ 'message' => 'Forbidden' ], 403 );
+			}
+
+			$gmap_api = isset( $_POST['ae_pro_gmap_api'] ) ? sanitize_text_field( wp_unslash( $_POST['ae_pro_gmap_api'] ) ) : '';
+			update_option( 'ae_pro_gmap_api', trim( $gmap_api ) );
 
 			if ( isset( $_POST['enable_generic_theme_support'] ) ) {
-				update_option( 'ae_pro_generic_theme', trim( $_POST['enable_generic_theme_support'] ) );
+				update_option( 'ae_pro_generic_theme', sanitize_text_field( wp_unslash( $_POST['enable_generic_theme_support'] ) ) );
 			} else {
 				update_option( 'ae_pro_generic_theme', '' );
 			}

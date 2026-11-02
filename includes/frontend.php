@@ -32,6 +32,15 @@ class Frontend {
 		return self::$_instance;
 	}
 
+	/**
+	 * Templates bound to theme hook positions for this request (set at template_redirect).
+	 *
+	 * @return array<string,int> Hook position => template ID.
+	 */
+	public function get_hook_templates() {
+		return $this->_hook_templates;
+	}
+
 	private function __construct() {
 
 		add_shortcode( 'AE_SEARCH_KEY', [ $this, 'ae_search_key' ] );
@@ -136,7 +145,10 @@ class Frontend {
 		if ( ! isset( $template_id ) || empty( $template_id ) ) {
 			return '';
 		}
-		$post_id = $template_id;
+		$post_id = (int) $template_id;
+		if ( ! aepro_can_render_template( $post_id ) ) {
+			return '';
+		}
 		ob_start();
 		if ( Plugin::$instance->documents->get( $post_id )->is_built_with_elementor() ) {
 			?>
@@ -165,9 +177,20 @@ class Frontend {
 
 		$edit_mode = get_post_meta( $post_id, '_elementor_edit_mode', '' );
 
-		$post_id = apply_filters( 'wpml_object_id', $post_id, 'ae_global_templates' );
+		// Third arg (return_original_if_missing) must be true: WPML/Polylang's
+		// wpml_object_id filter returns null instead of the original ID when a
+		// translated post type has no translation for the current language in
+		// this specific ID's language. A single global template is rarely
+		// duplicated per-language, so omitting this silently made the shortcode
+		// render nothing whenever a multilingual plugin managed this post type.
+		$post_id = apply_filters( 'wpml_object_id', $post_id, 'ae_global_templates', true );
 
 		if(!is_numeric($post_id) || is_null(get_post($post_id))){
+			return '';
+		}
+
+		// The ID comes from shortcodes, template settings and meta.
+		if ( ! aepro_can_render_template( $post_id ) ) {
 			return '';
 		}
 
@@ -202,7 +225,18 @@ class Frontend {
 		}
 		$response = ob_get_contents();
 		ob_end_clean();
-		return do_shortcode( $response );
+		// Do NOT run do_shortcode() over the whole rendered buffer here.
+		// Elementor's own get_builder_content() already expands shortcodes in
+		// each widget's own (template-author-controlled) content; re-running
+		// do_shortcode() over the entire output additionally re-processes
+		// anything else the buffer happens to contain — including comment
+		// text from widgets like AE Post Comments. Shortcode bracket syntax
+		// survives comment sanitization (wp_kses doesn't touch "[...]"), so an
+		// unauthenticated commenter could get any registered shortcode
+		// executed with attacker-chosen attributes, including this plugin's
+		// own [dynific_template id=".." post_id=".."] to leak another post's
+		// content. Reported via Wordfence; fix is to return the buffer as-is.
+		return $response;
 	}
 
 	private function print_ae_data( $sections ) {

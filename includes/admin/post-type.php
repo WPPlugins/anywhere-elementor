@@ -49,6 +49,9 @@ class PostType {
 			'show_in_nav_menus'   => false,
 			'exclude_from_search' => true,
 			'capability_type'     => 'post',
+			// Global templates can be applied site-wide, so managing them needs more than edit_posts.
+			'capabilities'        => $this->get_capabilities(),
+			'map_meta_cap'        => true,
 			'hierarchical'        => false,
 			/* 'menu_icon'           => 'data:image/svg+xml;base64,' . base64_encode(
 				'<svg width="640px" height="778px" viewBox="0 0 640 778" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -68,5 +71,23 @@ class PostType {
 								</svg>'),
 		];
 		register_post_type( 'ae_global_templates', $args );
+	}
+
+	private function get_capabilities() {
+		$capability = apply_filters( 'aepro/global_templates/capability', 'edit_theme_options' );
+
+		return [
+			'edit_posts'             => $capability,
+			'edit_others_posts'      => $capability,
+			'edit_published_posts'   => $capability,
+			'edit_private_posts'     => $capability,
+			'publish_posts'          => $capability,
+			'read_private_posts'     => $capability,
+			'delete_posts'           => $capability,
+			'delete_others_posts'    => $capability,
+			'delete_published_posts' => $capability,
+			'delete_private_posts'   => $capability,
+			'create_posts'           => $capability,
+		];
 	}
 }

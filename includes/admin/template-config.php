@@ -130,6 +130,8 @@ class TemplateConfig {
 
 	public function render_config_box( $post ) {
 
+		wp_nonce_field( 'aep_save_template_config', 'aep_template_config_nonce' );
+
 		$helper = new Helper();
 
 		$admin_helper = AdminHelper::instance();
@@ -318,7 +320,7 @@ class TemplateConfig {
 						</div>
 						<div class="ae-control">
 							<?php if($count_users['total_users'] > 100): ?>
-								<input type="text" name="ae_preview_author" id="ae_preview_author" value="<?php echo $saved_meta['ae_preview_author']; ?>" />
+								<input type="text" name="ae_preview_author" id="ae_preview_author" value="<?php echo esc_attr( $saved_meta['ae_preview_author'] ); ?>" />
 								<p><?php echo esc_html__( 'Too many users to display. Please put user id.', 'ae-pro' ); ?></p>
 							<?php else: ?>
 							<select name="ae_preview_author" id="ae_preview_author">
@@ -526,6 +528,20 @@ class TemplateConfig {
 
 		if ( ! isset( $_POST['ae_render_mode'] ) ) {
 			return;
+		}
+
+		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) ) {
+			return;
+		}
+
+		$nonce = isset( $_POST['aep_template_config_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['aep_template_config_nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'aep_save_template_config' ) || ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+
+		// The preview post is rendered inside the template, so it must be one the editor can see.
+		if ( ! empty( $_POST['ae_preview_post_ID'] ) && ! aepro_user_can_view_post( absint( $_POST['ae_preview_post_ID'] ) ) ) {
+			$_POST['ae_preview_post_ID'] = '';
 		}
 
 		if ( ! aepro_is_pro_active() ) {

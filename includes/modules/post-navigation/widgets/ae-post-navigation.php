@@ -429,17 +429,17 @@ class AePostNavigation extends Widget_Base {
 				$previous_post_title = get_the_title( $previous_post_id );
 				?>
 				<span <?php echo $this->get_render_attribute_string( 'post-class-prev-wrapper' ); ?>>
-				<a href="<?php echo $previous_post; ?>" <?php echo $this->get_render_attribute_string( 'post-class-prev' ); ?>>
+				<a href="<?php echo esc_url( $previous_post ); ?>" <?php echo $this->get_render_attribute_string( 'post-class-prev' ); ?>>
 					<?php if ( ! empty( $settings['prev_icon'] ) ) { ?>
 						<span <?php echo $this->get_render_attribute_string( 'post-prev-icon-class' ); ?>>
 							<i <?php echo $this->get_render_attribute_string( 'post-prev-icon' ); ?>></i>
 						</span>
 					<?php } ?>
-					<?php echo $settings['prev_label']; ?>
+					<?php echo wp_kses_post( $settings['prev_label'] ); ?>
 				</a>
 				<?php if ( ! empty( $settings['post_title'] ) ) { ?>
 
-					<a href="<?php echo $previous_post; ?>" <?php echo $this->get_render_attribute_string( 'post-class-prev-title' ); ?>>
+					<a href="<?php echo esc_url( $previous_post ); ?>" <?php echo $this->get_render_attribute_string( 'post-class-prev-title' ); ?>>
 						<?php echo $previous_post_title; ?>
 					</a>
 				<?php } ?>
@@ -448,7 +448,7 @@ class AePostNavigation extends Widget_Base {
 
 			<?php if ( ( $settings['layout_mode'] === 'layout-1' ) && is_numeric( $next_post_id ) && is_numeric( $previous_post_id ) ) : ?>
 				<span <?php echo $this->get_render_attribute_string( 'post-separator-class' ); ?>>
-				<?php echo $settings['item_separator']; ?>
+				<?php echo wp_kses_post( $settings['item_separator'] ); ?>
 		</span>
 			<?php endif; ?>
 
@@ -464,12 +464,12 @@ class AePostNavigation extends Widget_Base {
 					case 'layout-1':
 						?>
 							<?php if ( ! empty( $settings['post_title'] ) ) { ?>
-					<a href="<?php echo $next_post; ?>" <?php echo $this->get_render_attribute_string( 'post-class-next-title' ); ?>>
+					<a href="<?php echo esc_url( $next_post ); ?>" <?php echo $this->get_render_attribute_string( 'post-class-next-title' ); ?>>
 														<?php echo $next_post_title; ?>
 													</a>
 					<?php } ?>
-												<a href="<?php echo $next_post; ?>" <?php echo $this->get_render_attribute_string( 'post-class-next' ); ?>>
-													<?php echo $settings['next_label']; ?>
+												<a href="<?php echo esc_url( $next_post ); ?>" <?php echo $this->get_render_attribute_string( 'post-class-next' ); ?>>
+													<?php echo wp_kses_post( $settings['next_label'] ); ?>
 						<?php if ( ! empty( $settings['next_icon'] ) ) { ?>
 						<span <?php echo $this->get_render_attribute_string( 'post-next-icon-class' ); ?>>
 																<i <?php echo $this->get_render_attribute_string( 'post-next-icon' ); ?>></i>
@@ -480,8 +480,8 @@ class AePostNavigation extends Widget_Base {
 						break;
 					case 'layout-2':
 						?>
-								<a href="<?php echo $next_post; ?>" <?php echo $this->get_render_attribute_string( 'post-class-next' ); ?>>
-													<?php echo $settings['next_label']; ?>
+								<a href="<?php echo esc_url( $next_post ); ?>" <?php echo $this->get_render_attribute_string( 'post-class-next' ); ?>>
+													<?php echo wp_kses_post( $settings['next_label'] ); ?>
 						<?php if ( ! empty( $settings['next_icon'] ) ) { ?>
 						<span <?php echo $this->get_render_attribute_string( 'post-next-icon-class' ); ?>>
 															<i <?php echo $this->get_render_attribute_string( 'post-next-icon' ); ?>></i>
@@ -489,7 +489,7 @@ class AePostNavigation extends Widget_Base {
 					<?php } ?>
 												</a>
 												<?php if ( ! empty( $settings['post_title'] ) ) { ?>
-					<a href="<?php echo $next_post; ?>" <?php echo $this->get_render_attribute_string( 'post-class-next-title' ); ?>>
+					<a href="<?php echo esc_url( $next_post ); ?>" <?php echo $this->get_render_attribute_string( 'post-class-next-title' ); ?>>
 														<?php echo $next_post_title; ?>
 													</a>
 				<?php } ?>

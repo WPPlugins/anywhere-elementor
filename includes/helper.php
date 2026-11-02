@@ -438,18 +438,64 @@ class Helper {
 		return $repeater_fields;
 	}
 
+	/**
+	 * Custom field values are stored unfiltered, so HTML in them is kept only when
+	 * the post's author may post unfiltered HTML; any other value goes through
+	 * wp_kses_post (term meta always does).
+	 *
+	 * @param mixed $value   Meta value.
+	 * @param int   $post_id Post the value belongs to, 0 for term or other meta.
+	 * @return string
+	 */
+	public function kses_meta_value( $value, $post_id = 0 ) {
+		if ( ! is_scalar( $value ) ) {
+			return '';
+		}
+
+		$value  = (string) $value;
+		$author = $post_id ? (int) get_post_field( 'post_author', $post_id ) : 0;
+
+		if ( $author && user_can( $author, 'unfiltered_html' ) ) {
+			return $value;
+		}
+
+		return wp_kses_post( $value );
+	}
+
+	/**
+	 * A label that front-end JS swaps in with .html() (fold/unfold, trigger
+	 * text), prepared for a data attribute. esc_attr() leaves existing entities
+	 * alone, so "&lt;img onerror=…&gt;" in a setting would reach JS as a real
+	 * tag; encoding the kses'd HTML once more makes the attribute decode back
+	 * to exactly that HTML. Quotes are left to esc_attr(): encoding them here
+	 * would turn into bare quotes inside JSON once the attribute is decoded.
+	 */
+	public function label_html_for_js( $label ) {
+		return htmlspecialchars( wp_kses_post( is_scalar( $label ) ? (string) $label : '' ), ENT_NOQUOTES, get_bloginfo( 'charset' ), true );
+	}
+
+	/**
+	 * Arguments for the 'elementor/render/cf-video' trigger, encoded for inline JS.
+	 */
+	public function cf_video_trigger_args( $element_id, $aspect_ratio ) {
+		$aspect_ratio = in_array( $aspect_ratio, [ '169', '43', '32' ], true ) ? $aspect_ratio : '169';
+
+		return wp_json_encode( [ (string) $element_id, $aspect_ratio ] );
+	}
+
 	public function get_demo_post_data() {
 		$post_data = get_post(0);
 		if ( ! isset( $GLOBALS['post'] ) ) {
 			return $post_data;
 		}
 		$preview_post_ID = '';
-		if ( $GLOBALS['post']->post_type === 'ae_global_templates' ) {
+		if ( isset( $GLOBALS['post'] ) && $GLOBALS['post']->post_type === 'ae_global_templates' ) {
 			$ae_post_ID = $GLOBALS['post']->ID;
 
 			$preview_post_ID = get_post_meta( $ae_post_ID, 'ae_preview_post_ID', true );
+			// Never render a preview post the current user isn't allowed to see (others' drafts, private posts).
 			//phpcs:ignore WordPress.PHP.StrictComparisons.LooseComparison
-			if ( $preview_post_ID !== '' && $preview_post_ID != 0 ) :
+			if ( $preview_post_ID !== '' && $preview_post_ID != 0 && aepro_user_can_view_post( $preview_post_ID ) ) :
 				$post_data = get_post( $preview_post_ID );
 			else :
 				$args      = [
@@ -463,12 +509,12 @@ class Helper {
 				}
 				$post_data = $demo_data[0];
 			endif;
-		} elseif ( $GLOBALS['post']->post_type === 'elementor_library' && class_exists( 'ElementorPro\Modules\ThemeBuilder\Module' ) ) {
+		} elseif ( isset( $GLOBALS['post'] ) && $GLOBALS['post']->post_type === 'elementor_library' && class_exists( 'ElementorPro\Modules\ThemeBuilder\Module' ) ) {
 			$document = \ElementorPro\Modules\ThemeBuilder\Module::instance()->get_document( $GLOBALS['post']->ID );
 			if ( $document ) {
 				$preview_id = $document->get_settings( 'preview_id' );
 
-				if ( empty( $preview_id ) ) {
+				if ( empty( $preview_id ) || ! aepro_user_can_view_post( $preview_id ) ) {
 					$post_data = get_post( 0 );
 					return $post_data;
 				}
@@ -645,7 +691,7 @@ class Helper {
 			$ae_tid = $ae_post_template;
 		}
 
-		if(is_null(get_post($ae_tid))){
+		if ( ! aepro_can_render_template( $ae_tid ) ) {
 			return apply_filters( 'ae_no_template', false );
 		}
 
@@ -654,7 +700,7 @@ class Helper {
 	}
 
 	public function get_ae_woo_product_data() {
-		if ( $GLOBALS['post']->post_type === 'ae_global_templates' ) {
+		if ( isset( $GLOBALS['post'] ) && $GLOBALS['post']->post_type === 'ae_global_templates' ) {
 			$ae_woo_ID      = $GLOBALS['post']->ID;
 			$preview_woo_ID = get_post_meta( $ae_woo_ID, 'ae_preview_post_ID', true );
 			if ( $preview_woo_ID !== '' ) :
@@ -1228,7 +1274,7 @@ class Helper {
 			'prev_term_id' => '',
 			'taxonomy'     => '',
 		];
-		if ( $GLOBALS['post']->post_type === 'ae_global_templates' ) {
+		if ( isset( $GLOBALS['post'] ) && $GLOBALS['post']->post_type === 'ae_global_templates' ) {
 			$ae_template_id            = $GLOBALS['post']->ID;
 			$term_data['prev_term_id'] = get_post_meta( $ae_template_id, 'ae_preview_term', true );
 			$term_data['taxonomy']     = get_post_meta( $ae_template_id, 'ae_rule_taxonomy', true );
@@ -1245,7 +1291,7 @@ class Helper {
 		$author_data = [
 			'prev_author_id' => '',
 		];
-		if ( $GLOBALS['post']->post_type === 'ae_global_templates' ) {
+		if ( isset( $GLOBALS['post'] ) && $GLOBALS['post']->post_type === 'ae_global_templates' ) {
 			$ae_template_id                = $GLOBALS['post']->ID;
 			$author_data['prev_author_id'] = get_post_meta( $ae_template_id, 'ae_preview_author', true );
 		} else {
@@ -1392,7 +1438,7 @@ class Helper {
 	}
 
 	public function get_acf_repeater_name() {
-		if ( $GLOBALS['post']->post_type === 'ae_global_templates' ) {
+		if ( isset( $GLOBALS['post'] ) && $GLOBALS['post']->post_type === 'ae_global_templates' ) {
 			$ae_acf_repeater_layout_id = $GLOBALS['post']->ID;
 			$ae_acf_repeater_name      = get_post_meta( $ae_acf_repeater_layout_id, 'ae_acf_repeater_name', true );
 			return $ae_acf_repeater_name;
@@ -1416,7 +1462,7 @@ class Helper {
 
 		$render_mode = get_post_meta( $doc_post->ID, 'ae_render_mode', true );
 
-		if ( $GLOBALS['post']->ID === $doc_post->ID && $render_mode === 'acf_repeater_layout' ) {
+		if ( isset( $GLOBALS['post'] ) && $GLOBALS['post']->ID === $doc_post->ID && $render_mode === 'acf_repeater_layout' ) {
 			$repeater_data['is_repeater'] = true;
 			$repeater_data['field']       = get_post_meta( $doc_post->ID, 'ae_acf_repeater_name', true );
 
@@ -1446,7 +1492,7 @@ class Helper {
 
 		$render_mode = get_post_meta( $doc_post->ID, 'ae_render_mode', true );
 
-		if ( $GLOBALS['post']->ID === $doc_post->ID && $render_mode === 'acf_repeater_layout' ) {
+		if ( isset( $GLOBALS['post'] ) && $GLOBALS['post']->ID === $doc_post->ID && $render_mode === 'acf_repeater_layout' ) {
 			$flexible_data['is_flexible'] = true;
 			$flexible_data['field']       = get_post_meta( $doc_post->ID, 'ae_acf_flexible_name', true );
 

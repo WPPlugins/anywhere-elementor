@@ -248,7 +248,8 @@ jQuery(document).ready(function($){
                     method: 'post',
                     data: {
                         action : 'aep_module',
-                        moduleData
+                        moduleData,
+                        nonce: aepro.aep_nonce
                     },
                     success: function(res){
 
@@ -323,7 +324,8 @@ jQuery(document).ready(function($){
                 method: 'post',
                 data: {
                     action : 'aep_module',
-                    moduleData
+                    moduleData,
+                    nonce: aepro.aep_nonce
                 },
                 success: function(res){
 

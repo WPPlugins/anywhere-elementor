@@ -6,6 +6,7 @@ use Aepro\Shortcode;
 use Aepro\Admin\MetaBoxes;
 use Aepro\Admin\PostType;
 use Aepro\Admin\Promotion_Widgets;
+use Aepro\Classes\AtomicStyles;
 use Aepro\Classes\CacheManager;
 
 class Plugin {
@@ -33,6 +34,7 @@ class Plugin {
 
 		$this->includes();
 		add_action( 'elementor/init', [ $this, 'add_elementor_support' ] );
+		add_action( 'elementor/init', [ AtomicStyles::class, 'instance' ] );
 		add_action( 'after_setup_theme', [ $this, 'get_ae_contants' ] );
 
 		require_once AE_PRO_PATH . 'includes/aepro.php';

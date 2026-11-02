@@ -224,8 +224,17 @@ class Admin {
 			return;
 		}
 
+		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+
 		if ( isset( $_POST['ae_post_template'] ) ) {
-			update_post_meta( $post_id, 'ae_post_template', sanitize_text_field( $_POST['ae_post_template'] ) );
+			$template = sanitize_text_field( wp_unslash( $_POST['ae_post_template'] ) );
+
+			// Only Global, None or a published single-post template from the list.
+			if ( array_key_exists( $template, Aepro::$_helper->get_ae_post_templates() ) ) {
+				update_post_meta( $post_id, 'ae_post_template', $template );
+			}
 		}
 	}
 

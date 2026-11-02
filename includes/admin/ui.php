@@ -4,6 +4,7 @@ namespace Aepro\Admin;
 
 use Aepro\Aepro;
 use Aepro\Admin\AdminHelper;
+use Aepro\Ai\TemplateService;
 
 class Ui {
 
@@ -450,126 +451,18 @@ class Ui {
 	public function ajax_create_template() {
 		check_ajax_referer( 'aep_ajax_nonce', 'nonce' );
 
-		$post_type = 'ae_global_templates';
-		$post_type_object = get_post_type_object( $post_type );
+		// Strict = false keeps the silent post_template fallback for Pro-locked types.
+		$result = TemplateService::create( wp_unslash( $_POST ) );
 
-		if ( ! $post_type_object ) {
-			wp_send_json_error( [ 'message' => __( 'Invalid post type.', 'ae-pro' ) ], 400 );
+		if ( is_wp_error( $result ) ) {
+			$data = $result->get_error_data();
+			wp_send_json_error( [ 'message' => $result->get_error_message() ], isset( $data['status'] ) ? $data['status'] : 400 );
 		}
-
-		$create_capability = isset( $post_type_object->cap->create_posts ) ? $post_type_object->cap->create_posts : 'edit_posts';
-		if ( ! current_user_can( $create_capability ) ) {
-			wp_send_json_error( [ 'message' => __( 'You are not allowed to create templates.', 'ae-pro' ) ], 403 );
-		}
-
-		$options = $this->get_template_create_options();
-		$type    = isset( $_POST['template_type'] ) ? sanitize_key( wp_unslash( $_POST['template_type'] ) ) : '';
-
-		if ( ! isset( $options[ $type ] ) ) {
-			wp_send_json_error( [ 'message' => __( 'Invalid template type.', 'ae-pro' ) ], 400 );
-		}
-
-		$render_mode = $options[ $type ]['render_mode'];
-		if ( ! aepro_is_pro_active() ) {
-			$allowed_modes = [ 'normal', 'post_template' ];
-			if ( ! in_array( $render_mode, $allowed_modes, true ) ) {
-				$render_mode = 'post_template';
-			}
-		}
-
-		$template_name = isset( $_POST['template_name'] ) ? sanitize_text_field( wp_unslash( $_POST['template_name'] ) ) : '';
-		if ( $template_name === '' ) {
-			$template_name = __( 'No Title', 'ae-pro' );
-		}
-
-		$post_id = wp_insert_post(
-			[
-				'post_type'   => $post_type,
-				'post_title'  => $template_name,
-				'post_status' => 'draft',
-			],
-			true
-		);
-
-		if ( is_wp_error( $post_id ) ) {
-			wp_send_json_error( [ 'message' => $post_id->get_error_message() ], 500 );
-		}
-
-		$meta_keys         = TemplateSettingsSchema::get_shared_meta_keys();
-		$usage_area        = TemplateSettingsSchema::sanitize_usage_area( isset( $_POST['usage_area'] ) ? $_POST['usage_area'] : '', '' );
-		$custom_usage_area = isset( $_POST['custom_usage_area'] ) ? sanitize_text_field( wp_unslash( $_POST['custom_usage_area'] ) ) : '';
-		$rule_post_type    = TemplateSettingsSchema::sanitize_post_type( isset( $_POST['rule_post_type'] ) ? $_POST['rule_post_type'] : '', 'post' );
-
-		// Free version: restrict to built-in post types only.
-		if ( ! aepro_is_pro_active() ) {
-			$free_post_types = [ 'post', 'page' ];
-			if ( ! in_array( $rule_post_type, $free_post_types, true ) ) {
-				$rule_post_type = 'post';
-			}
-		}
-
-		$preview_post_id = isset( $_POST['preview_post_id'] ) ? absint( $_POST['preview_post_id'] ) : 0;
-		if ( $preview_post_id && ! get_post( $preview_post_id ) ) {
-			$preview_post_id = 0;
-		}
-
-		$rule_taxonomy = TemplateSettingsSchema::sanitize_taxonomy( isset( $_POST['rule_taxonomy'] ) ? $_POST['rule_taxonomy'] : '', '' );
-
-		$preview_term = isset( $_POST['preview_term'] ) ? absint( $_POST['preview_term'] ) : 0;
-		if ( $preview_term && ! get_term( $preview_term ) ) {
-			$preview_term = 0;
-		}
-
-		$repeater_loc   = TemplateSettingsSchema::sanitize_repeater_location( isset( $_POST['repeater_loc'] ) ? $_POST['repeater_loc'] : '', 'post' );
-		$acf_field_type = TemplateSettingsSchema::sanitize_acf_field_type( isset( $_POST['acf_field_type'] ) ? $_POST['acf_field_type'] : '', 'repeater' );
-
-		$acf_repeater_name = isset( $_POST['acf_repeater_name'] ) ? sanitize_text_field( wp_unslash( $_POST['acf_repeater_name'] ) ) : '';
-		$acf_flexible_name = isset( $_POST['acf_flexible_name'] ) ? sanitize_text_field( wp_unslash( $_POST['acf_flexible_name'] ) ) : '';
-
-		$apply_global        = ! empty( $_POST['apply_global'] ) ? 'true' : '';
-		$page_layout         = TemplateSettingsSchema::sanitize_page_layout( isset( $_POST['page_layout'] ) ? $_POST['page_layout'] : '', '' );
-		$hook_apply_on_raw   = isset( $_POST['hook_apply_on'] ) ? (array) wp_unslash( $_POST['hook_apply_on'] ) : [];
-		$hook_post_types_raw = isset( $_POST['hook_post_types'] ) ? (array) wp_unslash( $_POST['hook_post_types'] ) : [];
-		$hook_taxonomies_raw = isset( $_POST['hook_taxonomies'] ) ? (array) wp_unslash( $_POST['hook_taxonomies'] ) : [];
-		$hook_apply_on       = TemplateSettingsSchema::sanitize_apply_on_values( $hook_apply_on_raw );
-		$hook_post_types     = TemplateSettingsSchema::sanitize_post_type_list( $hook_post_types_raw );
-		$hook_taxonomies     = TemplateSettingsSchema::sanitize_taxonomy_list( $hook_taxonomies_raw );
-		$hook_posts_selected = isset( $_POST['hook_posts_selected'] ) ? sanitize_text_field( wp_unslash( $_POST['hook_posts_selected'] ) ) : '';
-		$hook_posts_excluded = isset( $_POST['hook_posts_excluded'] ) ? sanitize_text_field( wp_unslash( $_POST['hook_posts_excluded'] ) ) : '';
-		$hook_terms_selected = isset( $_POST['hook_terms_selected'] ) ? sanitize_text_field( wp_unslash( $_POST['hook_terms_selected'] ) ) : '';
-		$hook_terms_excluded = isset( $_POST['hook_terms_excluded'] ) ? sanitize_text_field( wp_unslash( $_POST['hook_terms_excluded'] ) ) : '';
-
-		update_post_meta( $post_id, $meta_keys['render_mode'], $render_mode );
-		update_post_meta( $post_id, $meta_keys['usage_area'], $usage_area );
-		update_post_meta( $post_id, $meta_keys['custom_usage_area'], $custom_usage_area );
-		update_post_meta( $post_id, $meta_keys['rule_post_type'], $rule_post_type );
-		update_post_meta( $post_id, $meta_keys['preview_post'], $preview_post_id ? $preview_post_id : '' );
-		update_post_meta( $post_id, $meta_keys['rule_taxonomy'], $rule_taxonomy );
-		update_post_meta( $post_id, $meta_keys['preview_term'], $preview_term ? $preview_term : '' );
-		update_post_meta( $post_id, $meta_keys['repeater_loc'], $repeater_loc );
-		update_post_meta( $post_id, $meta_keys['acf_field_type'], $acf_field_type );
-		update_post_meta( $post_id, $meta_keys['acf_repeater'], $acf_repeater_name );
-		update_post_meta( $post_id, $meta_keys['acf_flexible'], $acf_flexible_name );
-		update_post_meta( $post_id, $meta_keys['apply_global'], $apply_global );
-		update_post_meta( $post_id, $meta_keys['hook_apply_on'], $hook_apply_on );
-		update_post_meta( $post_id, $meta_keys['hook_post_types'], $hook_post_types );
-		update_post_meta( $post_id, $meta_keys['hook_posts_selected'], $hook_posts_selected );
-		update_post_meta( $post_id, $meta_keys['hook_posts_excluded'], $hook_posts_excluded );
-		update_post_meta( $post_id, $meta_keys['hook_taxonomies'], $hook_taxonomies );
-		update_post_meta( $post_id, $meta_keys['hook_terms_selected'], $hook_terms_selected );
-		update_post_meta( $post_id, $meta_keys['hook_terms_excluded'], $hook_terms_excluded );
-		update_post_meta( $post_id, $meta_keys['page_layout'], $page_layout );
-
-		if ( $render_mode === 'post_type_archive_template' ) {
-			update_post_meta( $post_id, $meta_keys['rule_post_archive'], $rule_post_type );
-		}
-
-		$redirect_url = admin_url( 'post.php?post=' . $post_id . '&action=elementor' );
 
 		wp_send_json_success(
 			[
-				'post_id'      => $post_id,
-				'redirect_url' => $redirect_url,
+				'post_id'      => $result['post_id'],
+				'redirect_url' => $result['edit_url'],
 			]
 		);
 	}

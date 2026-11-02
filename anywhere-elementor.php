@@ -4,10 +4,10 @@
  * Description: Free version of Dynific Addons for Elementor.
  * Plugin URI: https://www.wpbuilderaddons.com/dynific-addons-elementor/
  * Author: WPVibes
- * Version: 1.3
+ * Version: 1.3.1
  * Author URI: https://wpvibes.com/
- * Elementor tested up to: 4.0
- * Elementor Pro tested up to: 4.0
+ * Elementor tested up to: 4.3.5
+ * Elementor Pro tested up to: 4.3.2
  * License:      GNU General Public License v2 or later
  * License URI:  http://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: ae-pro
@@ -54,9 +54,9 @@ if ( is_plugin_active( $aep_pro_plugin ) ) {
 // @aep-free-only-end
 
 
-define( 'AE_PRO_VERSION', '1.3' );
+define( 'AE_PRO_VERSION', '1.3.1' );
 define( 'AE_PLUGIN_NAME', 'Dynific Addons for Elementor' );
-define( 'AE_PLUGIN_VERSION', '1.3' );
+define( 'AE_PLUGIN_VERSION', '1.3.1' );
 define( 'AE_PLUGIN_LEGACY_NAME', '' );
 define( 'AE_PRO_URL', plugins_url( '/', __FILE__ ) );
 define( 'AE_PRO_PATH', plugin_dir_path( __FILE__ ) );

@@ -58,6 +58,18 @@ class Shortcode {
 			return 0;
 		}
 
+		// Only ever use this post as the dynamic-content context if the
+		// current visitor is actually allowed to see it. get_post() has no
+		// visibility check of its own, so without this, `post_id`/`post-id`
+		// could pull a private, draft, or password-protected post's
+		// title/content/meta into a template any visitor can view. Uses a
+		// status-aware check because logged-out visitors have no capabilities,
+		// so a plain current_user_can( 'read_post' ) would wrongly reject
+		// every public post for anonymous traffic.
+		if ( ! aepro_user_can_view_post( $post_id ) ) {
+			return 0;
+		}
+
 		return $post_id;
 	}
 

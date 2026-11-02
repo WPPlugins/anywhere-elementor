@@ -19,25 +19,31 @@ class Post_Helper {
 
 	private function __construct() {
 		add_action( 'wp_ajax_ae_post_data', [ $this, 'ajax_post_data' ] );
+		// Logged-out access is only needed for front-end pagination (fetch_mode=paged).
 		add_action( 'wp_ajax_nopriv_ae_post_data', [ $this, 'ajax_post_data' ] );
 
-		add_action( 'wp_ajax_ae_portfolio_data', [ $this, 'ajax_portfolio_data' ] );
-		add_action( 'wp_ajax_nopriv_ae_portfolio_data', [ $this, 'ajax_portfolio_data' ] );
-
+		// Editor-only lookups: no logged-out access.
 		add_action( 'wp_ajax_ae_term_data', [ $this, 'ajax_term_data' ] );
-		add_action( 'wp_ajax_nopriv_ae_term_data', [ $this, 'ajax_term_data' ] );
-
 		add_action( 'wp_ajax_ae_repeater_data', [ $this, 'ajax_repeater_data' ] );
-		add_action( 'wp_ajax_nopriv_ae_repeater_data', [ $this, 'ajax_repeater_data' ] );
 	}
 
 	public function ajax_term_data() {
+		$nonce = isset( $_REQUEST['nonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'aep_ajax_nonce' ) ) {
+			wp_send_json_error( [ 'message' => 'Invalid nonce' ], 403 );
+		}
+
+		// Editor-only lookup: it can return terms from any taxonomy, including non-public ones.
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			wp_send_json_error( [ 'message' => 'Forbidden' ], 403 );
+		}
+
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$fetch_mode = $_REQUEST['fetch_mode'];
+		$fetch_mode = isset( $_REQUEST['fetch_mode'] ) ? sanitize_key( $_REQUEST['fetch_mode'] ) : '';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$post_type = $_REQUEST['post_type'];
+		$post_type = isset( $_REQUEST['post_type'] ) ? sanitize_key( $_REQUEST['post_type'] ) : '';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$search = $_REQUEST['q'];
+		$search = isset( $_REQUEST['q'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['q'] ) ) : '';
 
 		$results = [];
 		switch ( $fetch_mode ) {
@@ -57,7 +63,7 @@ class Post_Helper {
 				// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				if ( ! empty( ( $_REQUEST['selected_terms'] ) ) ) {
 					// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-					$selected_terms = $_REQUEST['selected_terms'];
+					$selected_terms = array_map( 'absint', (array) $_REQUEST['selected_terms'] );
 					$results        = $this->get_selected_terms_by_term_id( $selected_terms );
 				}
 				break;
@@ -100,16 +106,25 @@ class Post_Helper {
 	}
 
 	public function ajax_post_data() {
-		if ( ! wp_verify_nonce( $_REQUEST['nonce'], 'aep_ajax_nonce' ) ) {
+		$nonce = isset( $_REQUEST['nonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'aep_ajax_nonce' ) ) {
 			wp_die();
 		}
-		$fetch_mode = $_REQUEST['fetch_mode'];
+		$fetch_mode = isset( $_REQUEST['fetch_mode'] ) ? sanitize_key( $_REQUEST['fetch_mode'] ) : '';
+
+		// Post search / lookup feed the editor controls only; front-end pagination uses 'paged'.
+		if ( $fetch_mode !== 'paged' && ! current_user_can( 'edit_posts' ) ) {
+			wp_send_json_error( [ 'message' => 'Forbidden' ], 403 );
+		}
 
 		$results = [];
 		switch ( $fetch_mode ) {
 			case 'posts':
+				// admin-ajax runs with WP_ADMIN set, so WP_Query would otherwise include drafts,
+				// pending and scheduled posts of every author (and search their content).
 				$params = [
-					's' => $_REQUEST['q'],
+					's'           => isset( $_REQUEST['q'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['q'] ) ) : '',
+					'post_status' => 'publish',
 				];
 				$query  = new \WP_Query( $params );
 
@@ -123,16 +138,17 @@ class Post_Helper {
 
 			case 'paged':
 				ob_start();
-				$this->get_widget_output( $_POST['pid'], $_POST['wid'] );
+				$this->get_widget_output( isset( $_POST['pid'] ) ? absint( $_POST['pid'] ) : 0, isset( $_POST['wid'] ) ? sanitize_text_field( wp_unslash( $_POST['wid'] ) ) : '' );
 				$results = ob_get_contents();
 				ob_end_clean();
 				break;
 
 			case 'selected_posts':
 				$args  = [
-					'post__in'  => $_POST['selected_posts'],
-					'post_type' => 'any',
-					'orderby'   => 'post__in',
+					'post__in'  => isset( $_POST['selected_posts'] ) ? array_map( 'absint', (array) $_POST['selected_posts'] ) : [ 0 ],
+					'post_type'   => 'any',
+					'post_status' => 'publish',
+					'orderby'     => 'post__in',
 				];
 				$posts = get_posts( $args );
 				if ( count( $posts ) ) {
@@ -151,43 +167,164 @@ class Post_Helper {
 
 
 	public function get_widget_output( $post_id, $widget_id ) {
-		$elementor = Plugin::$instance;
-
-		$meta = $elementor->documents->get( $post_id )->get_elements_data();
-
-		$widget = $this->find_element_recursive( $meta, $widget_id );
-
-		$widget_instance    = $elementor->elements_manager->create_element_instance( $widget );
-		$widget['settings'] = $widget_instance->get_active_settings();
-
-		if ( isset( $widget['settings'] ) ) {
-
-			if ( $widget['widgetType'] === 'ae-post-blocks' ) {
-				$post_list = new AePostBlocks();
-			} elseif ( $widget['widgetType'] === 'ae-portfolio' ) {
-				$post_list = new AePortfolio();
-			}
-
-			$post_list->generate_output( $widget['settings'], false );
+		$widget_instance = $this->get_ajax_widget( $post_id, $widget_id, [ 'ae-post-blocks', 'ae-portfolio' ] );
+		if ( ! $widget_instance ) {
+			return;
 		}
+
+		$widget_type = $widget_instance->get_name();
+		$settings    = $widget_instance->get_active_settings();
+
+		// Both listing widgets are Pro-only, so they don't exist in the free build.
+		$class = $widget_type === 'ae-post-blocks' ? AePostBlocks::class : AePortfolio::class;
+		if ( ! class_exists( $class ) ) {
+			return;
+		}
+		$post_list = new $class();
+
+		$post_list->generate_output( $settings, false );
 	}
 
-	private function find_element_recursive( $elements, $widget_id ) {
+	/**
+	 * Finds a widget to re-render for front-end AJAX pagination. Logged-out
+	 * visitors reach these endpoints with a nonce that is public by design and
+	 * caller-supplied IDs, so the widget must come from a post they can view,
+	 * be one of $widget_types, and not be hidden from them by Dynamic Rules on
+	 * itself or a parent element.
+	 *
+	 * @param int      $post_id      Document holding the widget.
+	 * @param string   $widget_id    Element ID.
+	 * @param string[] $widget_types Widget types the endpoint may render.
+	 * @return \Elementor\Element_Base|null
+	 */
+	public function get_ajax_widget( $post_id, $widget_id, array $widget_types ) {
+		$post_id   = absint( $post_id );
+		$widget_id = is_string( $widget_id ) ? $widget_id : '';
+
+		// The document may be a DA / Elementor library template holding the widget.
+		if ( ! $post_id || '' === $widget_id || ! aepro_can_render_template( $post_id ) ) {
+			return null;
+		}
+
+		$elementor = Plugin::$instance;
+
+		$document = $elementor->documents->get( $post_id );
+		if ( ! $document ) {
+			return null;
+		}
+
+		$path   = $this->find_element_path( (array) $document->get_elements_data(), $widget_id );
+		$widget = $path ? end( $path ) : [];
+
+		if ( empty( $widget['widgetType'] ) || ! in_array( $widget['widgetType'], $widget_types, true ) ) {
+			return null;
+		}
+
+		if ( ! $this->is_element_path_visible( $path, $post_id ) ) {
+			return null;
+		}
+
+		$widget_instance = $elementor->elements_manager->create_element_instance( $widget );
+
+		return $widget_instance ? $widget_instance : null;
+	}
+
+	/**
+	 * @return array[] The element and its ancestors, outermost first; empty when not found.
+	 */
+	private function find_element_path( array $elements, $element_id ) {
 		foreach ( $elements as $element ) {
-			if ( $widget_id === $element['id'] ) {
-				return $element;
+			if ( ! is_array( $element ) ) {
+				continue;
 			}
 
-			if ( ! empty( $element['elements'] ) ) {
-				$element = $this->find_element_recursive( $element['elements'], $widget_id );
+			if ( isset( $element['id'] ) && $element_id === $element['id'] ) {
+				return [ $element ];
+			}
 
-				if ( $element ) {
-					return $element;
+			if ( ! empty( $element['elements'] ) && is_array( $element['elements'] ) ) {
+				$path = $this->find_element_path( $element['elements'], $element_id );
+
+				if ( $path ) {
+					array_unshift( $path, $element );
+					return $path;
 				}
 			}
 		}
 
-		return false;
+		return [];
+	}
+
+	/**
+	 * Dynamic Rules and Preset Rules run while Elementor renders an element,
+	 * which an AJAX re-render bypasses, so evaluate them for the whole path.
+	 * Rules are checked against the page the request came from (when the
+	 * visitor can view it), else the document itself.
+	 */
+	private function is_element_path_visible( array $path, $post_id ) {
+		if ( ! class_exists( '\Aepro\Modules\DynamicRules\Module' ) ) {
+			return true;
+		}
+
+		$elementor = Plugin::$instance;
+		$module    = \Aepro\Modules\DynamicRules\Module::instance();
+		$atomic    = class_exists( '\Aepro\Modules\DynamicRules\AtomicDynamicRules' ) ? \Aepro\Modules\DynamicRules\AtomicDynamicRules::instance() : null;
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked by the calling AJAX handler.
+		$context_id = isset( $_POST['queried_page']['ID'] ) ? absint( $_POST['queried_page']['ID'] ) : 0;
+		if ( ! $context_id || ! aepro_user_can_view_post( $context_id ) ) {
+			$context_id = $post_id;
+		}
+
+		$previous_post   = isset( $GLOBALS['post'] ) ? $GLOBALS['post'] : null;
+		$GLOBALS['post'] = get_post( $context_id ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		setup_postdata( $GLOBALS['post'] );
+
+		$visible = true;
+
+		foreach ( $path as $data ) {
+			// Settings only; building children would instantiate the whole subtree.
+			$data['elements'] = [];
+			$element          = $elementor->elements_manager->create_element_instance( $data );
+
+			if ( ! $element ) {
+				$visible = false;
+				break;
+			}
+
+			if ( method_exists( $element, 'get_atomic_settings' ) ) {
+				if ( ! $atomic ) {
+					continue;
+				}
+				try {
+					$settings = $element->get_atomic_settings();
+				} catch ( \Throwable $e ) {
+					continue;
+				}
+				if ( empty( $settings['enable_dynamic_rules'] ) ) {
+					continue;
+				}
+				$settings = $atomic->to_v3_settings( $settings );
+			} else {
+				// Classic widget rules can be switched off site-wide, as on render.
+				if ( 'widget' === $element->get_type() && ! apply_filters( 'aepro/dynamic_rules/widget_rules', true ) ) {
+					continue;
+				}
+				$settings = $element->get_settings_for_display();
+			}
+
+			if ( ! $module->is_element_visible( $element->get_id(), $settings ) ) {
+				$visible = false;
+				break;
+			}
+		}
+
+		$GLOBALS['post'] = $previous_post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		if ( $previous_post ) {
+			setup_postdata( $previous_post );
+		}
+
+		return $visible;
 	}
 
 	public function get_authors() {
@@ -319,13 +456,19 @@ class Post_Helper {
 
 	public function ajax_repeater_data() {
 
-		if ( ! wp_verify_nonce( $_REQUEST['nonce'], 'aep_ajax_nonce' ) ) {
+		$nonce = isset( $_REQUEST['nonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'aep_ajax_nonce' ) ) {
 			wp_die();
 		}
 
-		$field_name = $_REQUEST['fieldName'];
-		$post_id    = $_REQUEST['post_id'];
-		$field_type = $_REQUEST['fieldType'];
+		$field_name = isset( $_REQUEST['fieldName'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['fieldName'] ) ) : '';
+		$post_id    = isset( $_REQUEST['post_id'] ) ? absint( $_REQUEST['post_id'] ) : 0;
+		$field_type = isset( $_REQUEST['fieldType'] ) ? sanitize_key( $_REQUEST['fieldType'] ) : '';
+
+		// Only used for the editor preview; it reads ACF values of the template's preview post / options page.
+		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
+			wp_send_json_error( [ 'message' => 'Forbidden' ], 403 );
+		}
 
 		if ( get_post_type( $post_id ) === 'ae_global_templates' ) {
 			$mode = get_post_meta( $post_id, 'ae_render_mode', true );
@@ -340,7 +483,7 @@ class Post_Helper {
 					$data_id = get_post_meta( $post_id, 'ae_preview_post_ID', true );
 				}
 
-				$image_size = $_REQUEST['image_size'];
+				$image_size = isset( $_REQUEST['image_size'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['image_size'] ) ) : '';
 				if ( empty( $image_size ) ) {
 					$image_size = 'full';
 				}
@@ -367,7 +510,7 @@ class Post_Helper {
 
 				} elseif ( $acf_field_type === 'flexible_content' ) {
 
-					$flexible_field = $_REQUEST['flexible_field'];
+					$flexible_field = isset( $_REQUEST['flexible_field'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['flexible_field'] ) ) : '';
 
 					$main_field = explode( ':', $flexible_field );
 

@@ -196,7 +196,15 @@ class QueryMaster {
 
 		$paged                     = $this->get_current_page_num();
 		$query_args['post_status'] = 'publish'; // Hide drafts/private posts for admins
+		$query_args['perm']        = 'readable';
 		$query_args['post_type']   = $settings['source'];
+
+		// Saved settings are not limited to the control's options, so a non-public
+		// post type returns no posts (unknown names are custom sources, handled by
+		// the custom-source-query filter).
+		if ( post_type_exists( $settings['source'] ) && ! in_array( $settings['source'], Aepro::$_helper->get_rule_post_types( 'names' ), true ) ) {
+			$query_args['post__in'] = [ 0 ];
+		}
 
 		// Taxonomy Parameters (Taxonomy Query )
 		$selected_terms = [];
@@ -324,8 +332,12 @@ class QueryMaster {
 					$date_query['after'] = '-1 year';
 					break;
 				case 'exact':
-					if ( ! empty( $settings['post_status'] ) ) {
-						$query_args['post_status'] = $settings['post_status'];
+					// Only the control's options; WP_Query would return any status asked for.
+					// Scheduled posts are not public yet, so only editors get them.
+					$allowed_status = current_user_can( 'edit_others_posts' ) ? [ 'publish', 'future' ] : [ 'publish' ];
+					$post_status    = array_intersect( (array) $settings['post_status'], $allowed_status );
+					if ( $post_status ) {
+						$query_args['post_status'] = array_values( $post_status );
 					}
 					$after_date = $settings['date_after'];
 					if ( ! empty( $after_date ) ) {

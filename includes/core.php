@@ -1,5 +1,90 @@
 <?php
 
+if ( ! function_exists( 'aepro_user_can_view_post' ) ) {
+	/**
+	 * Whether the current visitor is allowed to see a post's content.
+	 *
+	 * current_user_can( 'read_post', $id ) is NOT enough on its own: logged-out
+	 * visitors have no capabilities at all, so it returns false even for a
+	 * published public post. Public statuses are therefore checked first (and
+	 * password protection honoured); capabilities only decide the non-public
+	 * statuses (private, draft, pending, ...).
+	 *
+	 * @param int|\WP_Post $post Post object or ID.
+	 * @return bool
+	 */
+	function aepro_user_can_view_post( $post ) {
+		$post = get_post( $post );
+		if ( ! $post ) {
+			return false;
+		}
+
+		// Anyone who can edit the post can already see it (covers own
+		// private/draft posts and password-protected posts in the editor).
+		if ( current_user_can( 'edit_post', $post->ID ) ) {
+			return true;
+		}
+
+		$status = get_post_status_object( get_post_status( $post ) );
+		if ( $status && $status->public ) {
+			// Published is not enough for types that are not meant to be viewed
+			// (reusable blocks, coupons, ACF field groups, presets, ...).
+			return is_post_type_viewable( $post->post_type ) && ! post_password_required( $post );
+		}
+
+		return current_user_can( 'read_post', $post->ID );
+	}
+}
+
+if ( ! function_exists( 'aepro_can_render_template' ) ) {
+	/**
+	 * Whether an Elementor document picked by ID (shortcode, widget setting,
+	 * template meta) may be rendered for the current visitor. Anyone who can
+	 * edit a post can put any ID there, so it must be a published template
+	 * (DA template or Elementor library item) or a post the visitor could
+	 * open anyway. An empty ID never falls back to the current post.
+	 *
+	 * @param int|string|\WP_Post $template Template post or ID.
+	 * @return bool
+	 */
+	function aepro_can_render_template( $template ) {
+		if ( $template instanceof \WP_Post ) {
+			$template = $template->ID;
+		}
+
+		$template_id = is_numeric( $template ) ? (int) $template : 0;
+		$template    = $template_id > 0 ? get_post( $template_id ) : null;
+
+		if ( ! $template ) {
+			return false;
+		}
+
+		if ( 'publish' === $template->post_status && in_array( $template->post_type, [ 'ae_global_templates', 'elementor_library' ], true ) ) {
+			return true;
+		}
+
+		return aepro_user_can_view_post( $template );
+	}
+}
+
+if ( ! function_exists( 'aepro_get_template_content' ) ) {
+	/**
+	 * Elementor's get_builder_content() for a template ID taken from settings
+	 * or meta, or '' when the visitor may not see that document.
+	 *
+	 * @param int|string $template_id Template ID.
+	 * @param bool       $with_css    Whether to print the document's CSS.
+	 * @return string
+	 */
+	function aepro_get_template_content( $template_id, $with_css = false ) {
+		if ( ! aepro_can_render_template( $template_id ) ) {
+			return '';
+		}
+
+		return \Elementor\Plugin::instance()->frontend->get_builder_content( (int) $template_id, $with_css );
+	}
+}
+
 if ( ! function_exists( 'aepro_is_pro_active' ) ) {
 	function aepro_is_pro_active() {
 		return (bool) apply_filters( 'aepro/is_pro_active', false );

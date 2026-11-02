@@ -3,6 +3,8 @@
 namespace Aepro;
 
 use Aepro\Classes\ModuleManager;
+use Aepro\Ai\Abilities;
+use Aepro\Ai\EditorIntegration;
 use Aepro\Controls\Query;
 use Aepro\Upgrade\Manager as UpgradeManager;
 
@@ -235,7 +237,14 @@ class Aepro
         wp_enqueue_style('vegas-css', AE_PRO_URL . 'includes/assets/lib/vegas/vegas' . AE_PRO_SCRIPT_SUFFIX . '.css', [], '2.4.0');
         wp_enqueue_script('vegas', AE_PRO_URL . 'includes/assets/lib/vegas/vegas' . AE_PRO_SCRIPT_SUFFIX . '.js', [ 'jquery' ], '2.4.0', true);
 
-        wp_register_script('ae-elementor-editor-js-build', AE_PRO_URL . 'build/index' . AE_PRO_SCRIPT_SUFFIX . '.js', [ 'jquery', 'ae-gmap' ], AE_PRO_VERSION, false);
+        $map_key = get_option('ae_pro_gmap_api');
+
+        // ae-gmap only exists with an API key; a missing dependency stops WordPress loading the bundle.
+        $build_deps = $map_key ? [ 'jquery', 'ae-gmap' ] : [ 'jquery' ];
+        if ($map_key ) {
+            wp_register_script('ae-gmap', 'https://maps.googleapis.com/maps/api/js?loading=async&libraries=marker&key=' . rawurlencode( $map_key ), [], '1', false);
+        }
+        wp_register_script('ae-elementor-editor-js-build', AE_PRO_URL . 'build/index' . AE_PRO_SCRIPT_SUFFIX . '.js', $build_deps, AE_PRO_VERSION, false);
 
         $localize_data = [
         'plugin_url' => plugins_url('anywhere-elementor-pro'),
@@ -248,9 +257,8 @@ class Aepro
         // Swiper Slider Script - Enqueued from Elementor
         wp_enqueue_script('swiper');
 
-        $map_key = get_option('ae_pro_gmap_api');
         if ($map_key ) {
-            wp_enqueue_script('ae-gmap', 'https://maps.googleapis.com/maps/api/js?loading=async&libraries=marker&key=' . $map_key, [], '1', false);
+            wp_enqueue_script('ae-gmap');
             wp_enqueue_script('ae-gmap-cluster', 'https://unpkg.com/@googlemaps/markerclusterer/dist/index.min.js', [ 'ae-gmap' ], '1', false);
         }
 
@@ -341,6 +349,12 @@ class Aepro
         }
 
         self::$module_manager = new ModuleManager();
+
+        // AI tools (Angie / MCP clients) via the WordPress Abilities API.
+        if (function_exists('wp_register_ability') ) {
+            Abilities::instance();
+            EditorIntegration::instance();
+        }
     }
 
     public function ae_after_setup_theme()
@@ -479,7 +493,7 @@ class Aepro
 
         $map_key = get_option('ae_pro_gmap_api');
         if ($map_key ) {
-            wp_register_script('ae-gmap', 'https://maps.googleapis.com/maps/api/js?loading=async&libraries=marker&key=' . $map_key, [], '1', true);
+            wp_register_script('ae-gmap', 'https://maps.googleapis.com/maps/api/js?loading=async&libraries=marker&key=' . rawurlencode( $map_key ), [], '1', true);
             wp_enqueue_script('ae-gmap-cluster', 'https://unpkg.com/@googlemaps/markerclusterer/dist/index.min.js', [ 'ae-gmap' ], '1', false);
         }
 
